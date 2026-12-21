@@ -2,7 +2,7 @@ const $=id=>document.getElementById(id);
 const state={me:null,files:[],sources:[],notes:[],limit:48,localIds:new Set(),localPass:null,localUrl:null,filter:'all',view:'grid',signup:false,currentFile:null,currentNote:null,noteFile:null};
 const el=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e};
 function toast(msg){$('toast').textContent=msg;$('toast').hidden=false;clearTimeout(toast.timer);toast.timer=setTimeout(()=>$('toast').hidden=true,3500)}
-async function api(url,method='GET',data){const r=await fetch(url,{method,headers:data!==undefined?{'content-type':'application/json'}:{},body:data!==undefined?JSON.stringify(data):undefined});let j;try{j=await r.json()}catch{throw Error('تعذر الاتصال بالخادم')}if(!r.ok)throw Error(j.error||'حدث خطأ');return j}
+async function api(url,method='GET',data){const r=await fetch(url,{method,headers:{...(data!==undefined?{'content-type':'application/json'}:{}),...(state.me?.user?.id?{'X-DriveO-User':state.me.user.id}:{})},body:data!==undefined?JSON.stringify(data):undefined});let j;try{j=await r.json()}catch{throw Error('تعذر الاتصال بالخادم')}if(r.status===401&&state.me?.user)location.replace('/');if(!r.ok)throw Error(j.error||'حدث خطأ');return j}
 const size=n=>n==null?'—':n>=1024**3?(n/1024**3).toFixed(1)+' GB':n>=1024**2?(n/1024**2).toFixed(1)+' MB':n>=1024?(n/1024).toFixed(1)+' KB':n+' B';
 const kind=f=>f.mime==='application/pdf'?'pdf':f.mime.startsWith('video/')?'video':f.mime.startsWith('image/')?'image':f.mime.includes('document')||f.mime.includes('presentation')||f.mime.includes('spreadsheet')||f.mime.includes('officedocument')||f.mime.startsWith('text/')?'doc':'other';
 const driveUrl=f=>f.view_url||'https://drive.google.com/file/d/'+encodeURIComponent(f.drive_id)+'/view'+(f.rkey?'?resourcekey='+encodeURIComponent(f.rkey):'');
@@ -10,7 +10,27 @@ const types={pdf:'PDF',video:'VIDEO',image:'IMAGE',doc:'DOC',other:'FILE'};
 function showAuth(){ $('app').hidden=true;$('auth-screen').hidden=false}
 function syncAuthForm(){ $('auth-title').textContent=state.signup?'اعمل حساب جديد':'أهلًا بيك';$('auth-caption').textContent=state.signup?'أنشئ مكتبتك الخاصة.':'سجل الدخول لمكتبتك الشخصية.';$('auth-submit').textContent=state.signup?'إنشاء حساب':'تسجيل الدخول';$('auth-toggle').textContent=state.signup?'عندك حساب؟ سجل الدخول':'معندكش حساب؟ اعمل حساب جديد';$('password').autocomplete=state.signup?'new-password':'current-password';$('auth-error').textContent=''}
 $('auth-toggle').onclick=()=>{state.signup=!state.signup;syncAuthForm()};
-$('auth-form').onsubmit=async e=>{e.preventDefault();const b=$('auth-submit');b.disabled=true;$('auth-error').textContent='';try{await api('/api/auth/'+(state.signup?'signup':'login'),'POST',{email:$('email').value,password:$('password').value});$('password').value='';await start()}catch(e){$('auth-error').textContent=e.message}finally{b.disabled=false}};
+async function credentials(){
+  const email=$('email').value.trim().toLowerCase(),password=$('password').value;
+  const config=state.me||await api('/api/me');
+  if(config.authFormat!=='browser-v1')return {email,password}; // localhost Node 0.2
+  if(password.length<10||password.length>128)throw Error('استخدم كلمة مرور من 10 إلى 128 حرفًا.');
+  const text=new TextEncoder();
+  const material=await crypto.subtle.importKey('raw',text.encode(password),'PBKDF2',false,['deriveBits']);
+  const salt=text.encode('driveo-browser-v1/'+email);
+  const bytes=await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt,iterations:600000},material,256);
+  return {email,proof:Array.from(new Uint8Array(bytes),b=>b.toString(16).padStart(2,'0')).join('')};
+}
+$('auth-form').onsubmit=async e=>{
+  e.preventDefault();
+  const btn=$('auth-submit');btn.disabled=true;$('auth-error').textContent='';
+  try{
+    await api('/api/auth/'+(state.signup?'signup':'login'),'POST',await credentials());
+    $('password').value='';
+    await start();
+  }catch(e){$('auth-error').textContent=e.message}
+  finally{btn.disabled=false}
+};
 async function start(){state.me=await api('/api/me');if(!state.me.user){showAuth();return}$('auth-screen').hidden=true;$('app').hidden=false;$('user-avatar').textContent=state.me.user.email[0].toUpperCase();$('account-email').textContent=state.me.user.email;$('connection-status').textContent=state.me.googleConnected?'● Google متصل':state.me.publicReady?'● الروابط العامة جاهزة':'⚠ إعداد مفتاح Google مطلوب';$('public-config').textContent=state.me.publicReady?'استيراد الروابط العامة: جاهز':'استيراد الروابط العامة: يحتاج GOOGLE_API_KEY';$('oauth-config').textContent=state.me.googleConnected?'تم ربط حساب Google (ينتهي الاتصال بعد مدة قصيرة).':state.me.oauthReady?'الربط الخاص متاح، اختياري.':'الربط الخاص يحتاج إعداد Google OAuth.';$('connect-google').hidden=!state.me.oauthReady||state.me.googleConnected;$('disconnect-google').hidden=!state.me.googleConnected;await load();await syncLocal()}
 async function load(){const owner=state.me?.user?.id;const d=await api('/api/library');if(owner&&state.me?.user?.id===owner){Object.assign(state,d);render()}}
 function filter(v){state.filter=v;state.limit=48;$('type').value='all';$('search').value='';document.querySelectorAll('.nav').forEach(n=>n.classList.toggle('active',n.dataset.filter===v));if(v==='notes'){openNotes(null);state.filter='all'}$('sidebar').classList.remove('open');render()}
@@ -29,12 +49,31 @@ function render(){const count=v=>state.files.filter(v).length;$('nav-all').textC
  for(const f of list.slice(0,state.limit)){const c=el('article','file-card');const top=el('div','file-display');top.append(el('span','file-type '+kind(f),types[kind(f)]));const star=el('button','star'+(f.starred?' on':''),f.starred?'★':'☆');star.title='المفضلة';star.onclick=async()=>{try{await api('/api/files/'+f.id,'PATCH',{starred:!f.starred});await load()}catch(e){toast(e.message)}};top.append(star);const name=el('button','file-name',f.name);name.onclick=()=>openFile(f.id);const path=el('div','file-path',f.path||state.sources.find(s=>s.id===f.source_id)?.name||'Drive');path.title=path.textContent;const foot=el('div','file-foot');const label=el('span','tag',f.tag||(f.study_status==='done'?'✓ تمت المذاكرة':f.study_status==='studying'?'قيد المذاكرة':state.localIds.has(f.id)?'محفوظ محليًا':occurrences.get(f.drive_id)>1?'مكرر':'Drive'));foot.append(label,el('span','',size(f.size)));c.append(top,name,path,foot);if(f.direct_url){const d=el('a','quick-download','↓ تنزيل لجهازي');d.href=f.direct_url;d.target='_blank';d.rel='noopener noreferrer';c.append(d)}holder.append(c)}renderNotes();renderSources();
 }
 function renderSources(){const m=$('manage-sources');m.replaceChildren();if(!state.sources.length)m.append(el('p','','لا توجد مصادر.'));for(const s of state.sources){const row=el('div','source-manage');row.append(el('span','',s.name));const b=el('button','ghost danger','حذف');b.onclick=async()=>{if(!confirm('حذف المصدر وروابط الملفات التابعة له من مكتبتك؟ لن يتغير Google Drive.'))return;try{await api('/api/sources/'+s.id,'DELETE',{});state.filter='all';await load();toast('تم حذف المصدر')}catch(e){toast(e.message)}};const refresh=el('button','ghost','↻ تحديث');refresh.onclick=async()=>{refresh.disabled=true;try{const r=await api('/api/sources/'+s.id+'/refresh','POST',{});await load();toast('تمت مزامنة '+r.count+' ملف')}catch(e){toast(e.message)}finally{refresh.disabled=false}};row.append(refresh,b);m.append(row)}}
-$('import-form').onsubmit=async e=>{e.preventDefault();const b=$('import-btn');b.disabled=true;b.textContent='جاري الاستيراد...';$('import-status').textContent='بيتم فحص المجلدات وصلاحيات الوصول...';try{const d=await api('/api/import','POST',{links:$('links').value});$('import-status').textContent=d.results.map(r=>r.ok?'✓ تم استيراد '+r.count+' ملف': '⚠ '+r.error).join('\n');if(d.results.some(r=>r.ok)){$('links').value='';state.filter='all';await load()}}catch(e){$('import-status').textContent=e.message}finally{b.disabled=false;b.textContent='＋ استيراد'}};
+$('import-form').onsubmit=async e=>{
+  e.preventDefault();
+  const links=[...new Set($('links').value.trim().split(/[\s,]+/).filter(Boolean))];
+  if(!links.length||links.length>10){$('import-status').textContent='حط من رابط واحد إلى 10 روابط.';return}
+  const btn=$('import-btn'),owner=currentOwner(),results=[];
+  btn.disabled=true;btn.textContent='جاري الاستيراد…';
+  try{
+    for(const link of links){
+      if(state.me?.user?.id!==owner)return;
+      $('import-status').textContent='فحص الرابط '+(results.length+1)+' من '+links.length;
+      try{results.push((await api('/api/import','POST',{links:link})).results[0])}
+      catch(e){results.push({ok:false,error:e.message})}
+    }
+    if(state.me?.user?.id!==owner)return;
+    $('import-status').textContent=results.map((r,i)=>(i+1)+' • '+(r.ok?'تم استيراد '+r.count+' ملف':r.error)).join('\n');
+    $('links').value=links.filter((_,i)=>!results[i].ok).join('\n');
+    if(results.some(r=>r.ok)){filter('all');await load()}
+  }catch(e){toast(e.message)}
+  finally{btn.disabled=false;btn.textContent='＋ استيراد'}
+};
 ['search','type','sort'].forEach(id=>$(id).addEventListener(id==='search'?'input':'change',()=>{state.limit=48;render()}));
 $('grid-view').onclick=()=>{state.view='grid';$('grid-view').classList.add('selected');$('list-view').classList.remove('selected');render()};$('list-view').onclick=()=>{state.view='list';$('list-view').classList.add('selected');$('grid-view').classList.remove('selected');render()};
 $('more-files').onclick=()=>{state.limit+=48;render()};
 $('refresh').onclick=()=>load().then(()=>toast('تم تحديث عرض المكتبة')).catch(e=>toast(e.message));
-function openFile(id){const f=state.files.find(x=>x.id===id);if(!f)return;state.currentFile=f.id;clearLocalUrl();updateLocalButtons();$('dialog-title').textContent=f.name;$('dialog-info').textContent=size(f.size)+' • '+(f.path||'Drive')+' • '+(f.access_mode==='private'?'وصول خاص':'رابط عام');$('file-tag').value=f.tag||'';$('study-status').value=f.study_status||'new';$('dialog-status').textContent='';$('open-drive').href=driveUrl(f);$('download').hidden=!f.direct_url;$('download').href=f.direct_url||'#';if(!f.direct_url)$('dialog-status').textContent='رابط تنزيل مباشر غير متاح. افتح الملف في Drive واتبع الصلاحيات الممنوحة.';const p=$('preview');p.replaceChildren();if(['pdf','video','image'].includes(kind(f))){const iframe=el('iframe');iframe.title='معاينة ملف Google Drive';iframe.src='https://drive.google.com/file/d/'+encodeURIComponent(f.drive_id)+'/preview'+(f.rkey?'?resourcekey='+encodeURIComponent(f.rkey):'');iframe.sandbox='allow-scripts allow-same-origin allow-presentation';iframe.referrerPolicy='no-referrer';p.append(iframe)}else p.append(el('p','','المعاينة لهذا النوع متاحة من خلال فتح الملف في Drive.'));if(!$('file-dialog').open)$('file-dialog').show()}
+function openFile(id){const f=state.files.find(x=>x.id===id);if(!f)return;state.currentFile=f.id;clearLocalUrl();updateLocalButtons();$('dialog-title').textContent=f.name;$('dialog-info').textContent=size(f.size)+' • '+(f.path||'Drive')+' • '+(f.access_mode==='private'?'وصول خاص':'رابط عام');$('file-tag').value=f.tag||'';$('study-status').value=f.study_status||'new';$('dialog-status').textContent='';$('open-drive').href=driveUrl(f);$('download').hidden=!f.direct_url;$('download').href=f.direct_url||'#';if(!f.direct_url)$('dialog-status').textContent='رابط تنزيل مباشر غير متاح. افتح الملف في Drive واتبع الصلاحيات الممنوحة.';const p=$('preview');p.replaceChildren();if(state.localIds.has(f.id)){p.append(el('p','','عندك نسخة على المتصفح. اضغط «فتح النسخة المحلية» أو افتح الأصل في Drive.'))}else if(['pdf','video','image'].includes(kind(f))){const iframe=el('iframe');iframe.title='معاينة ملف Google Drive';iframe.src='https://drive.google.com/file/d/'+encodeURIComponent(f.drive_id)+'/preview'+(f.rkey?'?resourcekey='+encodeURIComponent(f.rkey):'');iframe.sandbox='allow-scripts allow-same-origin allow-presentation';iframe.referrerPolicy='no-referrer';p.append(iframe)}else p.append(el('p','','المعاينة لهذا النوع متاحة من خلال فتح الملف في Drive.'));if(!$('file-dialog').open)$('file-dialog').show()}
 $('dialog-close').onclick=()=>{$('file-dialog').close();$('preview').replaceChildren()};$('file-dialog').addEventListener('close',()=>{clearLocalUrl();$('preview').replaceChildren()});
 $('study-status').onchange=async()=>{try{await api('/api/files/'+state.currentFile,'PATCH',{study_status:$('study-status').value});await load();toast('تم تحديث حالة المذاكرة')}catch(e){toast(e.message)}};
 $('tag-save').onclick=async()=>{try{await api('/api/files/'+state.currentFile,'PATCH',{tag:$('file-tag').value});await load();toast('تم حفظ الوسم')}catch(e){toast(e.message)}};
@@ -46,7 +85,11 @@ function closeNotes(){$('notes-panel').hidden=true;document.body.classList.remov
 $('note-save').onclick=async()=>{const data={title:$('note-title').value,body:$('note-body').value,fileId:state.noteFile};try{if(state.currentNote)await api('/api/notes/'+state.currentNote,'PATCH',data);else state.currentNote=(await api('/api/notes','POST',data)).id;await load();editNote(state.currentNote);toast('تم حفظ الملاحظة')}catch(e){toast(e.message)}};
 $('note-delete').onclick=async()=>{if(!state.currentNote||!confirm('حذف الملاحظة؟'))return;try{await api('/api/notes/'+state.currentNote,'DELETE',{});state.currentNote=null;$('note-editor').hidden=true;await load()}catch(e){toast(e.message)}};
 $('settings-btn').onclick=()=>$('settings').showModal();$('settings-close').onclick=()=>$('settings').close();$('disconnect-google').onclick=async()=>{try{await api('/api/google/disconnect','POST',{});await start();toast('تم قطع الربط')}catch(e){toast(e.message)}};
-$('logout').onclick=async()=>{try{await api('/api/auth/logout','POST',{});state.files=[];state.notes=[];state.sources=[];state.currentFile=null;state.currentNote=null;state.localPass=null;state.localIds.clear();state.me=null;clearLocalUrl();$('files').replaceChildren();$('note-list').replaceChildren();$('note-body').value='';$('note-title').value='';closeNotes();$('file-dialog').close();$('settings').close();showAuth()}catch(e){toast(e.message)}};
+$('logout').onclick=async()=>{
+  try{await api('/api/auth/logout','POST',{});location.replace('/')}
+  catch(e){toast(e.message)}
+};
+window.addEventListener('pageshow',e=>{if(e.persisted)location.reload()});
 $('menu').onclick=()=>$('sidebar').classList.toggle('open');$('mobile-close').onclick=()=>$('sidebar').classList.remove('open');
 $('theme').onclick=()=>{document.body.classList.toggle('dark');localStorage.setItem('do-theme',document.body.classList.contains('dark')?'dark':'light')};if(localStorage.getItem('do-theme')==='dark')document.body.classList.add('dark');
 // Browser-only, encrypted local file storage. No bytes are sent to our server.

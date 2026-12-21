@@ -1,0 +1,6 @@
+/*
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: no-referrer
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
+  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' https://drive.google.com https://docs.google.com https://drive.usercontent.google.com https://*.googleusercontent.com; frame-src https://drive.google.com https://docs.google.com blob:; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'

@@ -1,8 +1,19 @@
 {
-  "name": "drive-organizer",
-  "version": "0.2.0",
+  "name": "driveo",
+  "version": "0.3.0",
   "private": true,
   "type": "module",
-  "engines": {"node": ">=24"},
-  "scripts": {"start":"node --env-file-if-exists=.env server.mjs", "test":"node --test"}
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "start": "node --env-file-if-exists=.env server.mjs",
+    "test": "node --test",
+    "dev": "wrangler dev --local",
+    "check": "wrangler deploy --dry-run",
+    "deploy": "wrangler deploy"
+  },
+  "devDependencies": {
+    "wrangler": "4.176.2"
+  }
 }
