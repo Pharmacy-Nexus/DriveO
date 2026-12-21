@@ -1,6 +1,6 @@
-@font-face{font-family:Vazir;src:url(/arabic.woff2) format('woff2');font-weight:100 900;font-display:swap}
-@font-face{font-family:Vazir;src:url(/latin.woff2) format('woff2');font-weight:100 900;font-display:swap;unicode-range:U+0000-00FF,U+2000-206F}
-:root{font-family:Vazir,Tahoma,sans-serif;--text:#1e1d35;--surface:#fff;--bg:#f6f6fb;--line:#e3e3ef;--muted:#686b84;--accent:#6042d9;--accent2:#4c32bc;--soft:#f0edff;--side:#1b1932;background:var(--bg);color:var(--text);color-scheme:light;--rail:244px}
+@font-face{font-family:DriveO;src:url(/arabic.woff2?v=060) format('woff2');font-weight:100 900;font-display:swap}
+@font-face{font-family:DriveO;src:url(/latin.woff2?v=060) format('woff2');font-weight:100 900;font-display:swap;unicode-range:U+0000-00FF,U+2000-206F}
+:root{font-family:DriveO,Tahoma,sans-serif;--text:#1e1d35;--surface:#fff;--bg:#f6f6fb;--line:#e3e3ef;--muted:#686b84;--accent:#096856;--accent2:#065044;--soft:#f0edff;--side:#1b1932;background:var(--bg);color:var(--text);color-scheme:light;--rail:244px}
 body.dark{--bg:#121222;--surface:#1f1f34;--text:#f3f1ff;--line:#363653;--muted:#bdbbd3;--accent:#b5a7ff;--accent2:#8772eb;--soft:#332d56;--side:#17162b;color-scheme:dark}
 button,select,a,input{touch-action:manipulation}
 button,select,a{transition:background-color .15s,box-shadow .15s,border-color .15s}

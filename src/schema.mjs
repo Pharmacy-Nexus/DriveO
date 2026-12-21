@@ -31,6 +31,12 @@ const schema=`
   CREATE TABLE IF NOT EXISTS note_times(
     note_id TEXT PRIMARY KEY REFERENCES notes(id) ON DELETE CASCADE, seconds REAL NOT NULL
   );
+  CREATE TABLE IF NOT EXISTS note_anchors(
+    note_id TEXT PRIMARY KEY REFERENCES notes(id) ON DELETE CASCADE,
+    metadata TEXT NOT NULL, audio_id TEXT REFERENCES files(id) ON DELETE SET NULL, audio_time REAL
+  );
+  CREATE INDEX IF NOT EXISTS attached_audio ON note_anchors(audio_id);
+  CREATE TABLE IF NOT EXISTS driveo_v4(version INTEGER PRIMARY KEY);
   CREATE TABLE IF NOT EXISTS driveo_v3(version INTEGER PRIMARY KEY);
   CREATE TABLE IF NOT EXISTS driveo_v2(version INTEGER PRIMARY KEY);
   CREATE TABLE IF NOT EXISTS driveo_v1(version INTEGER PRIMARY KEY);
@@ -38,7 +44,7 @@ const schema=`
 const ready = new WeakSet();
 export async function init(db) {
   if (ready.has(db)) return;
-  const found=await db.prepare("SELECT name FROM sqlite_master WHERE type='table' AND name='driveo_v3'").first();
+  const found=await db.prepare("SELECT name FROM sqlite_master WHERE type='table' AND name='driveo_v4'").first();
   if (!found) await db.batch(schema.split(';').map(s=>s.trim()).filter(Boolean).map(sql=>db.prepare(sql)));
   ready.add(db);
 }

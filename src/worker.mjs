@@ -1,3 +1,4 @@
+import {content,validateAnchor} from './content.mjs';
 import {streamAudio} from './audio.mjs';
 import {createHash,randomBytes,timingSafeEqual,createCipheriv,createDecipheriv} from 'node:crypto';
 import {Buffer} from 'node:buffer';
@@ -76,7 +77,7 @@ async function route(req,env){
   const token=oauth&&s?unseal(s.payload,env.OAUTH_ENCRYPTION_KEY,session):null;
   if(p==='/api/me'&&method==='GET'){
     return json({user:s?{id:s.id,email:s.email}:null,publicReady:!!env.GOOGLE_API_KEY,oauthReady:oauth,
-      googleConnected:!!token,authFormat:'browser-v1',version:'0.5.0',audioSync:true});
+      googleConnected:!!token,authFormat:'browser-v1',version:'0.6.0',reader:true,audioSync:true});
   }
   if((p==='/api/auth/signup'||p==='/api/auth/login')&&method==='POST'){
     const b=await parseBody(req),email=clean(b.email,160).toLowerCase();
@@ -156,7 +157,7 @@ async function route(req,env){
         CASE WHEN r.finished=0 THEN 1 ELSE 0 END AS pending
         FROM sources s LEFT JOIN drive_runs r ON s.id=r.source_id
         WHERE s.user_id=? ORDER BY s.created DESC`,uid),
-      stmt('SELECT n.id,n.file_id,n.title,n.body,n.updated,t.seconds FROM notes n LEFT JOIN note_times t ON t.note_id=n.id WHERE n.user_id=? ORDER BY n.updated DESC',uid)
+      stmt('SELECT n.id,n.file_id,n.title,n.body,n.updated,t.seconds,a.metadata,a.audio_id,a.audio_time FROM notes n LEFT JOIN note_times t ON t.note_id=n.id LEFT JOIN note_anchors a ON a.note_id=n.id WHERE n.user_id=? ORDER BY n.updated DESC',uid)
     ]);
     return json({sources:sources?.results,files:files.results,notes:notes?.results,
       next:files.results.length===250?files.results.at(-1).cursor:null});
@@ -187,6 +188,8 @@ async function route(req,env){
     try{return json({results:[await importSource(db,uid,links[0],env.GOOGLE_API_KEY,token,net)]})}
     catch(e){if(!e.status)throw e;return json({results:[{ok:false,error:e.message,status:e.status}]})}
   }
+  const bytes=p.match(/^\/api\/files\/([a-f0-9-]+)\/content$/);
+  if(bytes&&method==='GET')return content(req,db,uid,bytes[1],env.GOOGLE_API_KEY,net);
   const audio=p.match(/^\/api\/files\/([a-f0-9-]+)\/(audio|progress)$/);
   if(audio&&audio[2]==='audio'&&method==='GET'){
     return streamAudio(req,db,uid,audio[1],env.GOOGLE_API_KEY,net);
@@ -221,6 +224,18 @@ async function route(req,env){
     if(b.seconds!=null){
       if(!b.fileId||!Number.isFinite(b.seconds)||b.seconds<0||b.seconds>31536000)fail(400,'توقيت غير صالح.');
       writes.push(stmt('INSERT INTO note_times(note_id,seconds) VALUES(?,?)',id,b.seconds));
+    }
+    if(b.anchor!=null){
+      if(!b.fileId||b.seconds!=null)fail(400,'حدّد ملف الملاحظة.');
+      const anchor=validateAnchor(b.anchor);
+      const file=await one('SELECT modified FROM files WHERE id=? AND user_id=?',b.fileId,uid);
+      if(!file)missing();
+      anchor.modified=file.modified;
+      if(b.audioId!=null){
+        if(!Number.isFinite(b.audioTime)||b.audioTime<0||b.audioTime>31536000)fail(400,'وقت الصوت غير صالح.');
+        if(!await one('SELECT id FROM files WHERE id=? AND user_id=?',String(b.audioId),uid))missing();
+      }
+      writes.push(stmt('INSERT INTO note_anchors(note_id,metadata,audio_id,audio_time) VALUES(?,?,?,?)',id,JSON.stringify(anchor),b.audioId||null,b.audioId?b.audioTime:null));
     }
     await db.batch(writes);
     return json({id},201);
