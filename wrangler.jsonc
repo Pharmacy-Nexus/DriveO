@@ -14,4 +14,10 @@
     {"name":"IMPORT_LIMIT","namespace_id":"48322","simple":{"limit":16,"period":60}},
     {"name":"API_LIMIT","namespace_id":"48323","simple":{"limit":180,"period":60}}
   ]
+},
+  // ...
+  "vars": {
+    "GOOGLE_API_KEY": "AIzaSyBx5oZHkqMZaIhwKT2T_gvAk9s7mv6cCBQ"
+  },
+  // ...
 }
