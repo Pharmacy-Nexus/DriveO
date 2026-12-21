@@ -1,36 +1,351 @@
 <!doctype html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light dark"><title>DriveO</title><link rel="stylesheet" href="/styles.css">
-</head><body>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light dark"><title>DriveO</title><link rel="stylesheet" href="/styles.css?v=050">
+<link rel="stylesheet" href="/studio.css?v=050"><link rel="icon" href="/mark.svg"></head><body><svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" class="sprite" aria-hidden="true"><symbol id="ico-play" viewBox="0 0 24 24">
+  <path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z" />
+</symbol><symbol id="ico-pause" viewBox="0 0 24 24">
+  <rect x="14" y="3" width="5" height="18" rx="1" />
+  <rect x="5" y="3" width="5" height="18" rx="1" />
+</symbol><symbol id="ico-headphones" viewBox="0 0 24 24">
+  <path d="M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3" />
+</symbol><symbol id="ico-audio-lines" viewBox="0 0 24 24">
+  <path d="M2 10v3" />
+  <path d="M6 6v11" />
+  <path d="M10 3v18" />
+  <path d="M14 8v7" />
+  <path d="M18 5v13" />
+  <path d="M22 10v3" />
+</symbol><symbol id="ico-volume-2" viewBox="0 0 24 24">
+  <path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" />
+  <path d="M16 9a5 5 0 0 1 0 6" />
+  <path d="M19.364 18.364a9 9 0 0 0 0-12.728" />
+</symbol><symbol id="ico-volume-x" viewBox="0 0 24 24">
+  <path d="M11 4.702a.7.7 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.7.7 0 0 0 11 19.298z" />
+  <path d="m16.5 14.5 5-5" />
+  <path d="m16.5 9.5 5 5" />
+</symbol><symbol id="ico-step-forward" viewBox="0 0 24 24">
+  <path d="M10.029 4.285A2 2 0 0 0 7 6v12a2 2 0 0 0 3.029 1.715l9.997-5.998a2 2 0 0 0 .003-3.432z" />
+  <path d="M3 4v16" />
+</symbol><symbol id="ico-step-back" viewBox="0 0 24 24">
+  <path d="M13.971 4.285A2 2 0 0 1 17 6v12a2 2 0 0 1-3.029 1.715l-9.997-5.998a2 2 0 0 1-.003-3.432z" />
+  <path d="M21 20V4" />
+</symbol><symbol id="ico-rotate-ccw" viewBox="0 0 24 24">
+  <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
+  <path d="M3 3v5h5" />
+</symbol><symbol id="ico-rotate-cw" viewBox="0 0 24 24">
+  <path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8" />
+  <path d="M21 3v5h-5" />
+</symbol><symbol id="ico-x" viewBox="0 0 24 24">
+  <path d="M18 6 6 18" />
+  <path d="m6 6 12 12" />
+</symbol><symbol id="ico-chevron-down" viewBox="0 0 24 24">
+  <path d="m6 9 6 6 6-6" />
+</symbol><symbol id="ico-chevron-up" viewBox="0 0 24 24">
+  <path d="m18 15-6-6-6 6" />
+</symbol><symbol id="ico-activity" viewBox="0 0 24 24">
+  <path d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2" />
+</symbol><symbol id="ico-bookmark-plus" viewBox="0 0 24 24">
+  <path d="M12 7v6" />
+  <path d="M15 10H9" />
+  <path d="M17 3a2 2 0 0 1 2 2v15a1 1 0 0 1-1.496.868l-4.512-2.578a2 2 0 0 0-1.984 0l-4.512 2.578A1 1 0 0 1 5 20V5a2 2 0 0 1 2-2z" />
+</symbol><symbol id="ico-sticky-note" viewBox="0 0 24 24">
+  <path d="M21 9a2.4 2.4 0 0 0-.706-1.706l-3.588-3.588A2.4 2.4 0 0 0 15 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2z" />
+  <path d="M15 3v5a1 1 0 0 0 1 1h5" />
+</symbol><symbol id="ico-moon" viewBox="0 0 24 24">
+  <path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401" />
+</symbol><symbol id="ico-sun" viewBox="0 0 24 24">
+  <circle cx="12" cy="12" r="4" />
+  <path d="M12 2v2" />
+  <path d="M12 20v2" />
+  <path d="m4.93 4.93 1.41 1.41" />
+  <path d="m17.66 17.66 1.41 1.41" />
+  <path d="M2 12h2" />
+  <path d="M20 12h2" />
+  <path d="m6.34 17.66-1.41 1.41" />
+  <path d="m19.07 4.93-1.41 1.41" />
+</symbol><symbol id="ico-star" viewBox="0 0 24 24">
+  <path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.12 2.12 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.12 2.12 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.12 2.12 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.12 2.12 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.12 2.12 0 0 0 1.597-1.16z" />
+</symbol><symbol id="ico-settings-2" viewBox="0 0 24 24">
+  <path d="M14 17H5" />
+  <path d="M19 7h-9" />
+  <circle cx="17" cy="17" r="3" />
+  <circle cx="7" cy="7" r="3" />
+</symbol><symbol id="ico-layout-grid" viewBox="0 0 24 24">
+  <rect width="7" height="7" x="3" y="3" rx="1" />
+  <rect width="7" height="7" x="14" y="3" rx="1" />
+  <rect width="7" height="7" x="14" y="14" rx="1" />
+  <rect width="7" height="7" x="3" y="14" rx="1" />
+</symbol><symbol id="ico-list" viewBox="0 0 24 24">
+  <path d="M3 5h.01" />
+  <path d="M3 12h.01" />
+  <path d="M3 19h.01" />
+  <path d="M8 5h13" />
+  <path d="M8 12h13" />
+  <path d="M8 19h13" />
+</symbol><symbol id="ico-filter" viewBox="0 0 24 24">
+  <path d="M10 20a1 1 0 0 0 .553.895l2 1A1 1 0 0 0 14 21v-7a2 2 0 0 1 .517-1.341L21.74 4.67A1 1 0 0 0 21 3H3a1 1 0 0 0-.742 1.67l7.225 7.989A2 2 0 0 1 10 14z" />
+</symbol><symbol id="ico-search" viewBox="0 0 24 24">
+  <path d="m21 21-4.34-4.34" />
+  <circle cx="11" cy="11" r="8" />
+</symbol><symbol id="ico-refresh-cw" viewBox="0 0 24 24">
+  <path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8" />
+  <path d="M21 3v5h-5" />
+  <path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16" />
+  <path d="M8 16H3v5" />
+</symbol><symbol id="ico-folder-open" viewBox="0 0 24 24">
+  <path d="m6 14 1.5-2.9A2 2 0 0 1 9.24 10H20a2 2 0 0 1 1.94 2.5l-1.54 6a2 2 0 0 1-1.95 1.5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H18a2 2 0 0 1 2 2v2" />
+</symbol><symbol id="ico-folder-closed" viewBox="0 0 24 24">
+  <path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z" />
+  <path d="M2 10h20" />
+</symbol><symbol id="ico-cloud-download" viewBox="0 0 24 24">
+  <path d="M12 21v-8" />
+  <path d="M5 16.748A7 7 0 1 1 15.71 9h1.79a4.5 4.5 0 0 1 1.5 8.742" />
+  <path d="m9 18 3 3 3-3" />
+</symbol><symbol id="ico-file-text" viewBox="0 0 24 24">
+  <path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" />
+  <path d="M14 2v5a1 1 0 0 0 1 1h5" />
+  <path d="M10 9H8" />
+  <path d="M16 13H8" />
+  <path d="M16 17H8" />
+</symbol><symbol id="ico-file-video-camera" viewBox="0 0 24 24">
+  <path d="M4 12V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.706.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2" />
+  <path d="M14 2v5a1 1 0 0 0 1 1h5" />
+  <path d="m10 17.843 3.033-1.755a.64.64 0 0 1 .967.56v4.704a.65.65 0 0 1-.967.56L10 20.157" />
+  <rect width="7" height="6" x="3" y="16" rx="1" />
+</symbol><symbol id="ico-file-music" viewBox="0 0 24 24">
+  <path d="M11.65 22H18a2 2 0 0 0 2-2V8a2.4 2.4 0 0 0-.706-1.706l-3.588-3.588A2.4 2.4 0 0 0 14 2H6a2 2 0 0 0-2 2v10.35" />
+  <path d="M14 2v5a1 1 0 0 0 1 1h5" />
+  <path d="M8 20v-7l3 1.474" />
+  <circle cx="6" cy="20" r="2" />
+</symbol><symbol id="ico-file-image" viewBox="0 0 24 24">
+  <path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" />
+  <path d="M14 2v5a1 1 0 0 0 1 1h5" />
+  <circle cx="10" cy="12" r="2" />
+  <path d="m20 17-1.296-1.296a2.41 2.41 0 0 0-3.408 0L9 22" />
+</symbol><symbol id="ico-files" viewBox="0 0 24 24">
+  <path d="M15 2h-4a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V8" />
+  <path d="M16.706 2.706A2.4 2.4 0 0 0 15 2v5a1 1 0 0 0 1 1h5a2.4 2.4 0 0 0-.706-1.706z" />
+  <path d="M5 7a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h8a2 2 0 0 0 1.732-1" />
+</symbol><symbol id="ico-panels-top-left" viewBox="0 0 24 24">
+  <rect width="18" height="18" x="3" y="3" rx="2" />
+  <path d="M3 9h18" />
+  <path d="M9 21V9" />
+</symbol><symbol id="ico-download" viewBox="0 0 24 24">
+  <path d="M12 15V3" />
+  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+  <path d="m7 10 5 5 5-5" />
+</symbol><symbol id="ico-arrow-down-to-line" viewBox="0 0 24 24">
+  <path d="M12 17V3" />
+  <path d="m6 11 6 6 6-6" />
+  <path d="M19 21H5" />
+</symbol><symbol id="ico-circle-check" viewBox="0 0 24 24">
+  <circle cx="12" cy="12" r="10" />
+  <path d="m16 9-5.5 5.5L8 12" />
+</symbol><symbol id="ico-circle-dashed" viewBox="0 0 24 24">
+  <path d="M10.1 2.182a10 10 0 0 1 3.8 0" />
+  <path d="M13.9 21.818a10 10 0 0 1-3.8 0" />
+  <path d="M17.609 3.721a10 10 0 0 1 2.69 2.7" />
+  <path d="M2.182 13.9a10 10 0 0 1 0-3.8" />
+  <path d="M20.279 17.609a10 10 0 0 1-2.7 2.69" />
+  <path d="M21.818 10.1a10 10 0 0 1 0 3.8" />
+  <path d="M3.721 6.391a10 10 0 0 1 2.7-2.69" />
+  <path d="M6.391 20.279a10 10 0 0 1-2.69-2.7" />
+</symbol><symbol id="ico-library-big" viewBox="0 0 24 24">
+  <rect width="8" height="18" x="3" y="3" rx="1" />
+  <path d="M7 3v18" />
+  <path d="M20.4 18.9c.2.5-.1 1.1-.6 1.3l-1.9.7c-.5.2-1.1-.1-1.3-.6L11.1 5.1c-.2-.5.1-1.1.6-1.3l1.9-.7c.5-.2 1.1.1 1.3.6Z" />
+</symbol><symbol id="ico-log-out" viewBox="0 0 24 24">
+  <path d="m16 17 5-5-5-5" />
+  <path d="M21 12H9" />
+  <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+</symbol><symbol id="ico-notebook-pen" viewBox="0 0 24 24">
+  <path d="M13.4 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7.4" />
+  <path d="M2 6h4" />
+  <path d="M2 10h4" />
+  <path d="M2 14h4" />
+  <path d="M2 18h4" />
+  <path d="M21.378 5.626a1 1 0 1 0-3.004-3.004l-5.01 5.012a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506z" />
+</symbol><symbol id="ico-lock-keyhole" viewBox="0 0 24 24">
+  <circle cx="12" cy="16" r="1" />
+  <rect x="3" y="10" width="18" height="12" rx="2" />
+  <path d="M7 10V7a5 5 0 0 1 10 0v3" />
+</symbol><symbol id="ico-upload" viewBox="0 0 24 24">
+  <path d="M12 3v12" />
+  <path d="m17 8-5-5-5 5" />
+  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+</symbol><symbol id="ico-link-2" viewBox="0 0 24 24">
+  <path d="M9 17H7A5 5 0 0 1 7 7h2" />
+  <path d="M15 7h2a5 5 0 1 1 0 10h-2" />
+  <line x1="8" x2="16" y1="12" y2="12" />
+</symbol><symbol id="ico-repeat-2" viewBox="0 0 24 24">
+  <path d="m2 9 3-3 3 3" />
+  <path d="M13 18H7a2 2 0 0 1-2-2V6" />
+  <path d="m22 15-3 3-3-3" />
+  <path d="M11 6h6a2 2 0 0 1 2 2v10" />
+</symbol><symbol id="ico-book-open-check" viewBox="0 0 24 24">
+  <path d="M12 5v16" />
+  <path d="m16 12 2 2 4-4" />
+  <path d="M22 6V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2h4.001A2 2 0 0 0 22 17v-1.344" />
+</symbol><symbol id="ico-timer" viewBox="0 0 24 24">
+  <line x1="10" x2="14" y1="2" y2="2" />
+  <line x1="12" x2="15" y1="14" y2="11" />
+  <circle cx="12" cy="14" r="8" />
+</symbol><symbol id="ico-arrow-left" viewBox="0 0 24 24">
+  <path d="m12 19-7-7 7-7" />
+  <path d="M19 12H5" />
+</symbol><symbol id="ico-arrow-right" viewBox="0 0 24 24">
+  <path d="M5 12h14" />
+  <path d="m12 5 7 7-7 7" />
+</symbol><symbol id="ico-clock-3" viewBox="0 0 24 24">
+  <circle cx="12" cy="12" r="10" />
+  <path d="M12 6v6h4" />
+</symbol><symbol id="ico-file-plus-2" viewBox="0 0 24 24">
+  <path d="M11.35 22H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.706.706l3.588 3.588A2.4 2.4 0 0 1 20 8v5.35" />
+  <path d="M14 2v5a1 1 0 0 0 1 1h5" />
+  <path d="M14 19h6" />
+  <path d="M17 16v6" />
+</symbol><symbol id="ico-align-justify" viewBox="0 0 24 24">
+  <path d="M3 5h18" />
+  <path d="M3 12h18" />
+  <path d="M3 19h18" />
+</symbol><symbol id="ico-circle-play" viewBox="0 0 24 24">
+  <path d="M9 9.003a1 1 0 0 1 1.517-.859l4.997 2.997a1 1 0 0 1 0 1.718l-4.997 2.997A1 1 0 0 1 9 14.996z" />
+  <circle cx="12" cy="12" r="10" />
+</symbol><symbol id="ico-computer" viewBox="0 0 24 24">
+  <path d="M12 18h6" />
+  <path d="M6 18h.01" />
+  <path d="M8 6h1" />
+  <rect x="2" y="14" width="20" height="8" rx="2" />
+  <rect x="4" y="2" width="16" height="12" rx="2" />
+</symbol><symbol id="ico-file-headphone" viewBox="0 0 24 24">
+  <path d="M4 6.835V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.706.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2h-.343" />
+  <path d="M14 2v5a1 1 0 0 0 1 1h5" />
+  <path d="M2 19a2 2 0 0 1 4 0v1a2 2 0 0 1-4 0v-4a6 6 0 0 1 12 0v4a2 2 0 0 1-4 0v-1a2 2 0 0 1 4 0" />
+</symbol><symbol id="ico-menu" viewBox="0 0 24 24">
+  <path d="M4 5h16" />
+  <path d="M4 12h16" />
+  <path d="M4 19h16" />
+</symbol><symbol id="ico-ellipsis" viewBox="0 0 24 24">
+  <circle cx="12" cy="12" r="1" />
+  <circle cx="19" cy="12" r="1" />
+  <circle cx="5" cy="12" r="1" />
+</symbol><symbol id="ico-circle-help" viewBox="0 0 24 24">
+  <circle cx="12" cy="12" r="10" />
+  <path d="M9 9.5a3 2.5 0 0 1 6 0c0 2-2 2-3 3.5" />
+  <path d="M12 17h.01" />
+</symbol><symbol id="ico-laptop" viewBox="0 0 24 24">
+  <path d="M18 5a2 2 0 0 1 2 2v8.526a2 2 0 0 0 .212.897l1.068 2.127a1 1 0 0 1-.9 1.45H3.62a1 1 0 0 1-.9-1.45l1.068-2.127A2 2 0 0 0 4 15.526V7a2 2 0 0 1 2-2z" />
+  <path d="M20.054 15.987H3.946" />
+</symbol><symbol id="ico-cloud" viewBox="0 0 24 24">
+  <path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9" />
+</symbol><symbol id="ico-file" viewBox="0 0 24 24">
+  <path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" />
+  <path d="M14 2v5a1 1 0 0 0 1 1h5" />
+</symbol><symbol id="ico-archive" viewBox="0 0 24 24">
+  <rect width="20" height="5" x="2" y="3" rx="1" />
+  <path d="M4 8v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8" />
+  <path d="M10 12h4" />
+</symbol><symbol id="ico-list-music" viewBox="0 0 24 24">
+  <path d="M16 5H3" />
+  <path d="M11 12H3" />
+  <path d="M11 19H3" />
+  <path d="M21 16V5" />
+  <circle cx="18" cy="16" r="3" />
+</symbol><symbol id="ico-pencil-line" viewBox="0 0 24 24">
+  <path d="M13 21h8" />
+  <path d="m15 5 4 4" />
+  <path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z" />
+</symbol><symbol id="ico-plus" viewBox="0 0 24 24">
+  <path d="M5 12h14" />
+  <path d="M12 5v14" />
+</symbol><symbol id="ico-music" viewBox="0 0 24 24">
+  <path d="M21 16V3a1 1 0 0 0-1.28-.96l-10 2.917a1 1 0 0 0-.72.96V19" />
+  <circle cx="18" cy="16" r="3" />
+  <circle cx="6" cy="19" r="3" />
+</symbol><symbol id="ico-check" viewBox="0 0 24 24">
+  <path d="M20 6 9 17l-5-5" />
+</symbol><symbol id="ico-triangle-alert" viewBox="0 0 24 24">
+  <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3" />
+  <path d="M12 9v4" />
+  <path d="M12 17h.01" />
+</symbol><symbol id="ico-pin" viewBox="0 0 24 24">
+  <path d="M12 17v5" />
+  <path d="M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z" />
+</symbol><symbol id="ico-skip-back" viewBox="0 0 24 24">
+  <path d="M17.971 4.285A2 2 0 0 1 21 6v12a2 2 0 0 1-3.029 1.715l-9.997-5.998a2 2 0 0 1-.003-3.432z" />
+  <path d="M3 20V4" />
+</symbol><symbol id="ico-skip-forward" viewBox="0 0 24 24">
+  <path d="M21 4v16" />
+  <path d="M6.029 4.285A2 2 0 0 0 3 6v12a2 2 0 0 0 3.029 1.715l9.997-5.998a2 2 0 0 0 .003-3.432z" />
+</symbol></svg>
 <div id="auth-screen" class="auth-screen">
-  <section class="auth-art"><div class="brand"><span class="logo">D</span> DriveO</div><div><div class="eyebrow">مكتبة ملفاتك. بطريقتك.</div><h1>كل لينكاتك.<br>مكان واحد.</h1><p>استورد ملفات الدراسة والشغل، رتبها واحفظ ملاحظاتك بدون ما تضيع وقتك بين المجلدات.</p><div class="auth-preview"><div>📁 &nbsp; محاضرات</div><div>📄 &nbsp; Lecture 04.pdf <span>✓</span></div><div>📝 &nbsp; ملاحظاتي <span>✦</span></div></div></div><small>الملفات الخاصة تفضل خاصة بكل حساب.</small></section>
-  <section class="login-area"><div class="login-card"><span class="logo small">D</span><h2 id="auth-title">أهلًا بيك</h2><p id="auth-caption">سجل الدخول لمكتبتك الشخصية.</p><form id="auth-form"><label>البريد الإلكتروني<input type="email" id="email" maxlength="160" autocomplete="email" required placeholder="you@example.com" dir="ltr"></label><label>كلمة المرور<input type="password" id="password" maxlength="128" autocomplete="current-password" minlength="10" required placeholder="10 أحرف أو أكثر"></label><button id="auth-submit" class="primary" type="submit">تسجيل الدخول</button></form><p id="auth-error" class="error"></p><button class="text-button" id="auth-toggle">معندكش حساب؟ اعمل حساب جديد</button></div></section>
+  <section class="auth-art"><div class="brand"><img src="/mark.svg" width="40" height="40" alt=""> DriveO</div><div><div class="eyebrow">مكتبة ملفاتك. بطريقتك.</div><h1>مكتبتك كلها<br>في مكان واحد.</h1><p>رتّب محاضراتك، اسمع التسجيلات وارجع لأي لحظة بملاحظة واحدة.</p><div class="auth-wave"><svg class="sound-art" aria-hidden="true" viewBox="0 0 780 128" preserveAspectRatio="none"><rect x="0" y="37.6" height="52.8" rx="2" width="3.5"/><rect x="6" y="17.1" height="93.8" rx="2" width="3.5"/><rect x="12" y="14.9" height="98.2" rx="2" width="3.5"/><rect x="18" y="33.4" height="61.2" rx="2" width="3.5"/><rect x="24" y="24.9" height="78.2" rx="2" width="3.5"/><rect x="30" y="11.1" height="105.9" rx="2" width="3.5"/><rect x="36" y="19.4" height="89.1" rx="2" width="3.5"/><rect x="42" y="39.6" height="48.8" rx="2" width="3.5"/><rect x="48" y="19.0" height="90.0" rx="2" width="3.5"/><rect x="54" y="15.9" height="96.1" rx="2" width="3.5"/><rect x="60" y="30.8" height="66.4" rx="2" width="3.5"/><rect x="66" y="33.3" height="61.4" rx="2" width="3.5"/><rect x="72" y="23.4" height="81.2" rx="2" width="3.5"/><rect x="78" y="28.4" height="71.1" rx="2" width="3.5"/><rect x="84" y="42.1" height="43.7" rx="2" width="3.5"/><rect x="90" y="35.8" height="56.5" rx="2" width="3.5"/><rect x="96" y="34.9" height="58.1" rx="2" width="3.5"/><rect x="102" y="41.4" height="45.2" rx="2" width="3.5"/><rect x="108" y="45.8" height="36.4" rx="2" width="3.5"/><rect x="114" y="44.4" height="39.2" rx="2" width="3.5"/><rect x="120" y="46.8" height="34.4" rx="2" width="3.5"/><rect x="126" y="49.8" height="28.4" rx="2" width="3.5"/><rect x="132" y="50.9" height="26.2" rx="2" width="3.5"/><rect x="138" y="50.7" height="26.5" rx="2" width="3.5"/><rect x="144" y="51.4" height="25.3" rx="2" width="3.5"/><rect x="150" y="53.5" height="21.1" rx="2" width="3.5"/><rect x="156" y="52.0" height="24.0" rx="2" width="3.5"/><rect x="162" y="52.0" height="24.1" rx="2" width="3.5"/><rect x="168" y="54.2" height="19.7" rx="2" width="3.5"/><rect x="174" y="54.8" height="18.5" rx="2" width="3.5"/><rect x="180" y="53.2" height="21.6" rx="2" width="3.5"/><rect x="186" y="53.9" height="20.2" rx="2" width="3.5"/><rect x="192" y="56.6" height="14.9" rx="2" width="3.5"/><rect x="198" y="54.3" height="19.3" rx="2" width="3.5"/><rect x="204" y="52.7" height="22.5" rx="2" width="3.5"/><rect x="210" y="54.0" height="20.1" rx="2" width="3.5"/><rect x="216" y="55.2" height="17.7" rx="2" width="3.5"/><rect x="222" y="50.4" height="27.2" rx="2" width="3.5"/><rect x="228" y="48.8" height="30.3" rx="2" width="3.5"/><rect x="234" y="52.6" height="22.9" rx="2" width="3.5"/><rect x="240" y="48.7" height="30.6" rx="2" width="3.5"/><rect x="246" y="42.1" height="43.8" rx="2" width="3.5"/><rect x="252" y="43.3" height="41.5" rx="2" width="3.5"/><rect x="258" y="50.7" height="26.6" rx="2" width="3.5"/><rect x="264" y="37.6" height="52.8" rx="2" width="3.5"/><rect x="270" y="32.5" height="63.0" rx="2" width="3.5"/><rect x="276" y="40.4" height="47.2" rx="2" width="3.5"/><rect x="282" y="39.5" height="49.0" rx="2" width="3.5"/><rect x="288" y="25.9" height="76.1" rx="2" width="3.5"/><rect x="294" y="27.2" height="73.6" rx="2" width="3.5"/><rect x="300" y="42.9" height="42.3" rx="2" width="3.5"/><rect x="306" y="27.8" height="72.3" rx="2" width="3.5"/><rect x="312" y="19.9" height="88.1" rx="2" width="3.5"/><rect x="318" y="29.3" height="69.4" rx="2" width="3.5"/><rect x="324" y="36.9" height="54.2" rx="2" width="3.5"/><rect x="330" y="22.4" height="83.2" rx="2" width="3.5"/><rect x="336" y="23.0" height="82.0" rx="2" width="3.5"/><rect x="342" y="36.3" height="55.4" rx="2" width="3.5"/><rect x="348" y="31.7" height="64.5" rx="2" width="3.5"/><rect x="354" y="26.5" height="75.1" rx="2" width="3.5"/><rect x="360" y="32.3" height="63.3" rx="2" width="3.5"/><rect x="366" y="40.8" height="46.4" rx="2" width="3.5"/><rect x="372" y="35.5" height="57.0" rx="2" width="3.5"/><rect x="378" y="37.0" height="53.9" rx="2" width="3.5"/><rect x="384" y="41.5" height="44.9" rx="2" width="3.5"/><rect x="390" y="43.1" height="41.7" rx="2" width="3.5"/><rect x="396" y="43.2" height="41.7" rx="2" width="3.5"/><rect x="402" y="42.6" height="42.8" rx="2" width="3.5"/><rect x="408" y="45.4" height="37.1" rx="2" width="3.5"/><rect x="414" y="42.6" height="42.8" rx="2" width="3.5"/><rect x="420" y="40.7" height="46.6" rx="2" width="3.5"/><rect x="426" y="44.1" height="39.8" rx="2" width="3.5"/><rect x="432" y="47.5" height="33.0" rx="2" width="3.5"/><rect x="438" y="42.7" height="42.6" rx="2" width="3.5"/><rect x="444" y="43.5" height="40.9" rx="2" width="3.5"/><rect x="450" y="50.1" height="27.8" rx="2" width="3.5"/><rect x="456" y="48.5" height="31.0" rx="2" width="3.5"/><rect x="462" y="46.2" height="35.6" rx="2" width="3.5"/><rect x="468" y="49.5" height="29.0" rx="2" width="3.5"/><rect x="474" y="54.8" height="18.4" rx="2" width="3.5"/><rect x="480" y="50.8" height="26.5" rx="2" width="3.5"/><rect x="486" y="50.7" height="26.6" rx="2" width="3.5"/><rect x="492" y="54.3" height="19.3" rx="2" width="3.5"/><rect x="498" y="54.7" height="18.6" rx="2" width="3.5"/><rect x="504" y="52.0" height="24.0" rx="2" width="3.5"/><rect x="510" y="52.6" height="22.7" rx="2" width="3.5"/><rect x="516" y="56.4" height="15.3" rx="2" width="3.5"/><rect x="522" y="52.4" height="23.3" rx="2" width="3.5"/><rect x="528" y="49.6" height="28.7" rx="2" width="3.5"/><rect x="534" y="51.5" height="24.9" rx="2" width="3.5"/><rect x="540" y="53.1" height="21.8" rx="2" width="3.5"/><rect x="546" y="46.2" height="35.6" rx="2" width="3.5"/><rect x="552" y="44.5" height="39.0" rx="2" width="3.5"/><rect x="558" y="50.1" height="27.8" rx="2" width="3.5"/><rect x="564" y="45.2" height="37.7" rx="2" width="3.5"/><rect x="570" y="38.2" height="51.6" rx="2" width="3.5"/><rect x="576" y="40.5" height="46.9" rx="2" width="3.5"/><rect x="582" y="48.1" height="31.7" rx="2" width="3.5"/><rect x="588" y="36.4" height="55.2" rx="2" width="3.5"/><rect x="594" y="33.2" height="61.5" rx="2" width="3.5"/><rect x="600" y="40.5" height="47.1" rx="2" width="3.5"/><rect x="606" y="39.7" height="48.5" rx="2" width="3.5"/><rect x="612" y="32.1" height="63.7" rx="2" width="3.5"/><rect x="618" y="34.3" height="59.5" rx="2" width="3.5"/><rect x="624" y="42.5" height="43.0" rx="2" width="3.5"/><rect x="630" y="36.5" height="55.0" rx="2" width="3.5"/><rect x="636" y="35.3" height="57.3" rx="2" width="3.5"/><rect x="642" y="39.1" height="49.8" rx="2" width="3.5"/><rect x="648" y="40.9" height="46.3" rx="2" width="3.5"/><rect x="654" y="41.2" height="45.6" rx="2" width="3.5"/><rect x="660" y="39.3" height="49.4" rx="2" width="3.5"/><rect x="666" y="40.2" height="47.7" rx="2" width="3.5"/><rect x="672" y="37.5" height="53.0" rx="2" width="3.5"/><rect x="678" y="32.8" height="62.5" rx="2" width="3.5"/><rect x="684" y="34.4" height="59.2" rx="2" width="3.5"/><rect x="690" y="41.4" height="45.2" rx="2" width="3.5"/><rect x="696" y="31.5" height="65.1" rx="2" width="3.5"/><rect x="702" y="29.0" height="70.1" rx="2" width="3.5"/><rect x="708" y="37.8" height="52.4" rx="2" width="3.5"/><rect x="714" y="38.2" height="51.7" rx="2" width="3.5"/><rect x="720" y="29.6" height="68.7" rx="2" width="3.5"/><rect x="726" y="33.2" height="61.5" rx="2" width="3.5"/><rect x="732" y="46.9" height="34.3" rx="2" width="3.5"/><rect x="738" y="37.5" height="53.0" rx="2" width="3.5"/><rect x="744" y="34.7" height="58.7" rx="2" width="3.5"/><rect x="750" y="42.8" height="42.4" rx="2" width="3.5"/><rect x="756" y="48.3" height="31.3" rx="2" width="3.5"/><rect x="762" y="41.6" height="44.7" rx="2" width="3.5"/><rect x="768" y="43.7" height="40.7" rx="2" width="3.5"/><rect x="774" y="51.9" height="24.1" rx="2" width="3.5"/></svg></div></div><small>الملفات الخاصة تفضل خاصة بكل حساب.</small></section>
+  <section class="login-area"><div class="login-card"><img src="/mark.svg" width="40" height="40" alt=""><h2 id="auth-title">أهلًا بيك</h2><p id="auth-caption">سجل الدخول لمكتبتك الشخصية.</p><form id="auth-form"><label>البريد الإلكتروني<input type="email" id="email" maxlength="160" autocomplete="email" required placeholder="you@example.com" dir="ltr"></label><label>كلمة المرور<input type="password" id="password" maxlength="128" autocomplete="current-password" minlength="10" required placeholder="10 أحرف أو أكثر"></label><button id="auth-submit" class="primary" type="submit">تسجيل الدخول</button></form><p id="auth-error" class="error"></p><button class="text-button" id="auth-toggle">معندكش حساب؟ اعمل حساب جديد</button></div></section>
 </div>
 <div id="app" class="app" hidden>
   <aside class="sidebar" id="sidebar">
-    <div class="brand"><span class="logo">D</span><span>DriveO</span></div>
+    <div class="brand"><img src="/mark.svg" width="40" height="40" alt=""><span>DriveO</span></div>
     <button id="mobile-close" class="mobile-only ghost">إغلاق</button>
     <div class="nav-heading">المكتبة</div>
-    <button class="nav active" data-filter="all"><span>▦</span> كل الملفات <em id="nav-all">0</em></button>
-    <button class="nav" data-filter="star"><span>☆</span> المفضلة</button>
-    <button class="nav" data-filter="downloadable"><span>↓</span> القابلة للتنزيل</button><button class="nav" data-filter="local"><span>▣</span> المحفوظة في هذا المتصفح <em id="local-count">0</em></button>
-    <button class="nav" data-filter="studying"><span>◷</span> قيد المذاكرة</button><button class="nav" data-filter="done"><span>✓</span> تمت المذاكرة <em id="done-count">0</em></button><button class="nav" data-filter="notes"><span>✎</span> ملاحظاتي</button>
+    <button class="nav active" data-filter="all"><svg class="ic" aria-hidden="true"><use href="#ico-library-big"></use></svg> كل الملفات <em id="nav-all">0</em></button>
+    <button class="nav" data-filter="audio"><svg class="ic" aria-hidden="true"><use href="#ico-headphones"></use></svg> التسجيلات <em id="audio-count">0</em></button><button class="nav" data-filter="star"><svg class="ic" aria-hidden="true"><use href="#ico-star"></use></svg> المفضلة</button>
+    <button class="nav" data-filter="downloadable"><svg class="ic" aria-hidden="true"><use href="#ico-download"></use></svg> القابلة للتنزيل</button><button class="nav" data-filter="local"><svg class="ic" aria-hidden="true"><use href="#ico-laptop"></use></svg> نسخ المتصفح <em id="local-count">0</em></button>
+    <button class="nav" data-filter="studying"><svg class="ic" aria-hidden="true"><use href="#ico-circle-dashed"></use></svg> قيد المذاكرة</button><button class="nav" data-filter="done"><svg class="ic" aria-hidden="true"><use href="#ico-circle-check"></use></svg> تمت المذاكرة <em id="done-count">0</em></button><button class="nav" data-filter="notes"><svg class="ic" aria-hidden="true"><use href="#ico-notebook-pen"></use></svg> ملاحظاتي</button>
     <div class="nav-heading">المصادر <span id="source-count">0</span></div><div id="source-nav"></div>
-    <div class="sidebar-bottom"><div class="privacy-mini"><strong>لا نخزن ملفاتك</strong><small>الملفات على Drive. النسخ المحلية اختيارية داخل متصفحك فقط.</small></div><button class="nav" id="settings-btn"><span>⚙</span> الإعدادات</button><button class="nav" id="logout"><span>↪</span> تسجيل الخروج</button></div>
+    <div class="sidebar-bottom"><div class="privacy-mini"><strong>لا نخزن ملفاتك</strong><small>الصوت والملفات تفضل على Drive أو جهازك. بنحفظ تقدّمك في حسابك.</small></div><button class="nav" id="settings-btn"><svg class="ic" aria-hidden="true"><use href="#ico-settings-2"></use></svg> الإعدادات</button><button class="nav" id="logout"><svg class="ic" aria-hidden="true"><use href="#ico-log-out"></use></svg> تسجيل الخروج</button></div>
   </aside>
   <main>
-    <header class="topbar"><div class="top-left"><button id="menu" class="mobile-only ghost" aria-label="القائمة">☰</button><div><div class="breadcrumb">مكتبتك الشخصية</div><h1 id="page-title">كل الملفات</h1></div></div><div class="top-tools"><button id="theme" class="icon-button" title="تبديل المظهر">◐</button><button id="notes-toggle" class="ghost">✎ <span>نوت سريعة</span></button><div id="user-avatar" class="avatar">A</div></div></header>
-    <section class="import-card"><div class="import-copy"><h2>أضف لينك من Google Drive</h2><p>ملف أو مجلد أو مجموعة لينكات. هيتجمعوا كلهم في مكتبتك.</p></div><form id="import-form"><textarea id="links" placeholder="https://drive.google.com/drive/folders/..." dir="ltr" required></textarea><button class="primary" type="submit" id="import-btn">＋ استيراد</button></form><div id="import-status" class="status" aria-live="polite"></div><div class="import-meta"><span>🔒 لا نحفظ الملفات على السيرفر. التنزيل يتم على جهازك.</span><span id="connection-status"></span></div></section>
-    <section class="stats"><button class="stat" data-stat="all"><span class="stat-icon total">▦</span><div><small>الملفات</small><strong id="stat-total">0</strong></div></button><button class="stat" data-stat="pdf"><span class="stat-icon pdf">PDF</span><div><small>ملفات PDF</small><strong id="stat-pdf">0</strong></div></button><button class="stat" data-stat="video"><span class="stat-icon video">▶</span><div><small>فيديوهات</small><strong id="stat-video">0</strong></div></button><button class="stat" data-stat="downloadable"><span class="stat-icon copy">↓</span><div><small>متاحة للتنزيل</small><strong id="stat-downloadable">0</strong></div></button></section>
-    <section class="library"><div class="section-title"><div><h2 id="library-title">مكتبة الملفات</h2><p id="result-count">0 ملف</p></div><div class="view-switch"><button id="grid-view" class="selected" title="عرض بطاقات">▦</button><button id="list-view" title="عرض قائمة">☰</button></div></div>
-      <div class="filters"><label class="search"><span>⌕</span><input id="search" placeholder="ابحث بالاسم أو المسار أو الوسم..."></label><select id="type"><option value="all">كل الأنواع</option><option value="pdf">PDF</option><option value="video">فيديو</option><option value="image">صور</option><option value="doc">مستندات</option><option value="other">أخرى</option></select><select id="sort"><option value="name">الاسم</option><option value="date">الأحدث</option><option value="size">الأكبر حجمًا</option></select><button id="refresh" class="ghost">↻ تحديث</button></div>
-      <div id="files" class="file-grid"></div><div class="more-wrap"><button id="more-files" class="ghost" hidden>عرض المزيد من الملفات</button></div><div id="empty" class="empty" hidden><div class="empty-icon">📁</div><h3>لسه مفيش ملفات هنا</h3><p>أضف أول لينك Google Drive عشان تبدأ.</p></div>
+    <header class="topbar"><div class="top-left"><button id="menu" class="mobile-only ghost" aria-label="القائمة"><svg class="ic" aria-hidden="true"><use href="#ico-list"></use></svg></button><div><div class="breadcrumb">مكتبتك الشخصية</div><h1 id="page-title">كل الملفات</h1></div></div><div class="top-tools"><button class="ghost" id="device-open" title="تشغيل تسجيل من جهازي" aria-label="تشغيل تسجيل من جهازي"><svg class="ic" aria-hidden="true"><use href="#ico-headphones"></use></svg><span>صوت من جهازي</span></button><button id="theme" class="icon-button" title="تبديل المظهر" aria-label="تبديل المظهر"><svg class="ic" aria-hidden="true"><use href="#ico-moon"></use></svg></button><button id="notes-toggle" class="ghost" aria-label="ملاحظاتي"><svg class="ic" aria-hidden="true"><use href="#ico-notebook-pen"></use></svg><span>ملاحظاتي</span></button><div id="user-avatar" class="avatar">A</div></div></header>
+    <section class="import-card"><div class="import-copy"><h2><svg class="ic" aria-hidden="true"><use href="#ico-link-2"></use></svg> أضف من Google Drive</h2><p>ألصق رابط ملف أو مجلد. تقدر تضيف لحد 10 روابط مع بعض.</p></div><form id="import-form"><textarea id="links" placeholder="https://drive.google.com/drive/folders/..." dir="ltr" required></textarea><button class="primary" type="submit" id="import-btn">＋ استيراد</button></form><div id="import-status" class="status" aria-live="polite"></div><div id="scan-panel" hidden>
+  <div class="scan-info"><strong id="scan-name"></strong><span id="scan-count" aria-live="polite"></span></div>
+  <button id="pause-import" class="ghost" type="button">إيقاف مؤقت</button>
+</div><div id="pending-imports"></div><div class="import-meta"><span><svg class="ic" aria-hidden="true"><use href="#ico-lock-keyhole"></use></svg> التنزيل على جهازك. محتوى الملفات مش بيتخزّن عندنا.</span><span id="connection-status"></span></div></section>
+    <section class="stats"><button class="stat" data-stat="all"><span class="stat-icon total"><svg class="ic" aria-hidden="true"><use href="#ico-files"></use></svg></span><div><small>الملفات</small><strong id="stat-total">0</strong></div></button><button class="stat" data-stat="pdf"><span class="stat-icon pdf"><svg class="ic" aria-hidden="true"><use href="#ico-file-text"></use></svg></span><div><small>ملفات PDF</small><strong id="stat-pdf">0</strong></div></button><button class="stat" data-stat="video"><span class="stat-icon video"><svg class="ic" aria-hidden="true"><use href="#ico-file-video-camera"></use></svg></span><div><small>فيديوهات</small><strong id="stat-video">0</strong></div></button><button class="stat" data-stat="audio"><span class="stat-icon audio"><svg class="ic" aria-hidden="true"><use href="#ico-headphones"></use></svg></span><div><small>تسجيلات</small><strong id="stat-audio">0</strong></div></button><button class="stat" data-stat="downloadable"><span class="stat-icon copy"><svg class="ic" aria-hidden="true"><use href="#ico-download"></use></svg></span><div><small>متاحة للتنزيل</small><strong id="stat-downloadable">0</strong></div></button></section>
+    <section id="resume" hidden><svg class="sound-art" aria-hidden="true" viewBox="0 0 780 128" preserveAspectRatio="none"><rect x="0" y="37.6" height="52.8" rx="2" width="3.5"/><rect x="6" y="17.1" height="93.8" rx="2" width="3.5"/><rect x="12" y="14.9" height="98.2" rx="2" width="3.5"/><rect x="18" y="33.4" height="61.2" rx="2" width="3.5"/><rect x="24" y="24.9" height="78.2" rx="2" width="3.5"/><rect x="30" y="11.1" height="105.9" rx="2" width="3.5"/><rect x="36" y="19.4" height="89.1" rx="2" width="3.5"/><rect x="42" y="39.6" height="48.8" rx="2" width="3.5"/><rect x="48" y="19.0" height="90.0" rx="2" width="3.5"/><rect x="54" y="15.9" height="96.1" rx="2" width="3.5"/><rect x="60" y="30.8" height="66.4" rx="2" width="3.5"/><rect x="66" y="33.3" height="61.4" rx="2" width="3.5"/><rect x="72" y="23.4" height="81.2" rx="2" width="3.5"/><rect x="78" y="28.4" height="71.1" rx="2" width="3.5"/><rect x="84" y="42.1" height="43.7" rx="2" width="3.5"/><rect x="90" y="35.8" height="56.5" rx="2" width="3.5"/><rect x="96" y="34.9" height="58.1" rx="2" width="3.5"/><rect x="102" y="41.4" height="45.2" rx="2" width="3.5"/><rect x="108" y="45.8" height="36.4" rx="2" width="3.5"/><rect x="114" y="44.4" height="39.2" rx="2" width="3.5"/><rect x="120" y="46.8" height="34.4" rx="2" width="3.5"/><rect x="126" y="49.8" height="28.4" rx="2" width="3.5"/><rect x="132" y="50.9" height="26.2" rx="2" width="3.5"/><rect x="138" y="50.7" height="26.5" rx="2" width="3.5"/><rect x="144" y="51.4" height="25.3" rx="2" width="3.5"/><rect x="150" y="53.5" height="21.1" rx="2" width="3.5"/><rect x="156" y="52.0" height="24.0" rx="2" width="3.5"/><rect x="162" y="52.0" height="24.1" rx="2" width="3.5"/><rect x="168" y="54.2" height="19.7" rx="2" width="3.5"/><rect x="174" y="54.8" height="18.5" rx="2" width="3.5"/><rect x="180" y="53.2" height="21.6" rx="2" width="3.5"/><rect x="186" y="53.9" height="20.2" rx="2" width="3.5"/><rect x="192" y="56.6" height="14.9" rx="2" width="3.5"/><rect x="198" y="54.3" height="19.3" rx="2" width="3.5"/><rect x="204" y="52.7" height="22.5" rx="2" width="3.5"/><rect x="210" y="54.0" height="20.1" rx="2" width="3.5"/><rect x="216" y="55.2" height="17.7" rx="2" width="3.5"/><rect x="222" y="50.4" height="27.2" rx="2" width="3.5"/><rect x="228" y="48.8" height="30.3" rx="2" width="3.5"/><rect x="234" y="52.6" height="22.9" rx="2" width="3.5"/><rect x="240" y="48.7" height="30.6" rx="2" width="3.5"/><rect x="246" y="42.1" height="43.8" rx="2" width="3.5"/><rect x="252" y="43.3" height="41.5" rx="2" width="3.5"/><rect x="258" y="50.7" height="26.6" rx="2" width="3.5"/><rect x="264" y="37.6" height="52.8" rx="2" width="3.5"/><rect x="270" y="32.5" height="63.0" rx="2" width="3.5"/><rect x="276" y="40.4" height="47.2" rx="2" width="3.5"/><rect x="282" y="39.5" height="49.0" rx="2" width="3.5"/><rect x="288" y="25.9" height="76.1" rx="2" width="3.5"/><rect x="294" y="27.2" height="73.6" rx="2" width="3.5"/><rect x="300" y="42.9" height="42.3" rx="2" width="3.5"/><rect x="306" y="27.8" height="72.3" rx="2" width="3.5"/><rect x="312" y="19.9" height="88.1" rx="2" width="3.5"/><rect x="318" y="29.3" height="69.4" rx="2" width="3.5"/><rect x="324" y="36.9" height="54.2" rx="2" width="3.5"/><rect x="330" y="22.4" height="83.2" rx="2" width="3.5"/><rect x="336" y="23.0" height="82.0" rx="2" width="3.5"/><rect x="342" y="36.3" height="55.4" rx="2" width="3.5"/><rect x="348" y="31.7" height="64.5" rx="2" width="3.5"/><rect x="354" y="26.5" height="75.1" rx="2" width="3.5"/><rect x="360" y="32.3" height="63.3" rx="2" width="3.5"/><rect x="366" y="40.8" height="46.4" rx="2" width="3.5"/><rect x="372" y="35.5" height="57.0" rx="2" width="3.5"/><rect x="378" y="37.0" height="53.9" rx="2" width="3.5"/><rect x="384" y="41.5" height="44.9" rx="2" width="3.5"/><rect x="390" y="43.1" height="41.7" rx="2" width="3.5"/><rect x="396" y="43.2" height="41.7" rx="2" width="3.5"/><rect x="402" y="42.6" height="42.8" rx="2" width="3.5"/><rect x="408" y="45.4" height="37.1" rx="2" width="3.5"/><rect x="414" y="42.6" height="42.8" rx="2" width="3.5"/><rect x="420" y="40.7" height="46.6" rx="2" width="3.5"/><rect x="426" y="44.1" height="39.8" rx="2" width="3.5"/><rect x="432" y="47.5" height="33.0" rx="2" width="3.5"/><rect x="438" y="42.7" height="42.6" rx="2" width="3.5"/><rect x="444" y="43.5" height="40.9" rx="2" width="3.5"/><rect x="450" y="50.1" height="27.8" rx="2" width="3.5"/><rect x="456" y="48.5" height="31.0" rx="2" width="3.5"/><rect x="462" y="46.2" height="35.6" rx="2" width="3.5"/><rect x="468" y="49.5" height="29.0" rx="2" width="3.5"/><rect x="474" y="54.8" height="18.4" rx="2" width="3.5"/><rect x="480" y="50.8" height="26.5" rx="2" width="3.5"/><rect x="486" y="50.7" height="26.6" rx="2" width="3.5"/><rect x="492" y="54.3" height="19.3" rx="2" width="3.5"/><rect x="498" y="54.7" height="18.6" rx="2" width="3.5"/><rect x="504" y="52.0" height="24.0" rx="2" width="3.5"/><rect x="510" y="52.6" height="22.7" rx="2" width="3.5"/><rect x="516" y="56.4" height="15.3" rx="2" width="3.5"/><rect x="522" y="52.4" height="23.3" rx="2" width="3.5"/><rect x="528" y="49.6" height="28.7" rx="2" width="3.5"/><rect x="534" y="51.5" height="24.9" rx="2" width="3.5"/><rect x="540" y="53.1" height="21.8" rx="2" width="3.5"/><rect x="546" y="46.2" height="35.6" rx="2" width="3.5"/><rect x="552" y="44.5" height="39.0" rx="2" width="3.5"/><rect x="558" y="50.1" height="27.8" rx="2" width="3.5"/><rect x="564" y="45.2" height="37.7" rx="2" width="3.5"/><rect x="570" y="38.2" height="51.6" rx="2" width="3.5"/><rect x="576" y="40.5" height="46.9" rx="2" width="3.5"/><rect x="582" y="48.1" height="31.7" rx="2" width="3.5"/><rect x="588" y="36.4" height="55.2" rx="2" width="3.5"/><rect x="594" y="33.2" height="61.5" rx="2" width="3.5"/><rect x="600" y="40.5" height="47.1" rx="2" width="3.5"/><rect x="606" y="39.7" height="48.5" rx="2" width="3.5"/><rect x="612" y="32.1" height="63.7" rx="2" width="3.5"/><rect x="618" y="34.3" height="59.5" rx="2" width="3.5"/><rect x="624" y="42.5" height="43.0" rx="2" width="3.5"/><rect x="630" y="36.5" height="55.0" rx="2" width="3.5"/><rect x="636" y="35.3" height="57.3" rx="2" width="3.5"/><rect x="642" y="39.1" height="49.8" rx="2" width="3.5"/><rect x="648" y="40.9" height="46.3" rx="2" width="3.5"/><rect x="654" y="41.2" height="45.6" rx="2" width="3.5"/><rect x="660" y="39.3" height="49.4" rx="2" width="3.5"/><rect x="666" y="40.2" height="47.7" rx="2" width="3.5"/><rect x="672" y="37.5" height="53.0" rx="2" width="3.5"/><rect x="678" y="32.8" height="62.5" rx="2" width="3.5"/><rect x="684" y="34.4" height="59.2" rx="2" width="3.5"/><rect x="690" y="41.4" height="45.2" rx="2" width="3.5"/><rect x="696" y="31.5" height="65.1" rx="2" width="3.5"/><rect x="702" y="29.0" height="70.1" rx="2" width="3.5"/><rect x="708" y="37.8" height="52.4" rx="2" width="3.5"/><rect x="714" y="38.2" height="51.7" rx="2" width="3.5"/><rect x="720" y="29.6" height="68.7" rx="2" width="3.5"/><rect x="726" y="33.2" height="61.5" rx="2" width="3.5"/><rect x="732" y="46.9" height="34.3" rx="2" width="3.5"/><rect x="738" y="37.5" height="53.0" rx="2" width="3.5"/><rect x="744" y="34.7" height="58.7" rx="2" width="3.5"/><rect x="750" y="42.8" height="42.4" rx="2" width="3.5"/><rect x="756" y="48.3" height="31.3" rx="2" width="3.5"/><rect x="762" y="41.6" height="44.7" rx="2" width="3.5"/><rect x="768" y="43.7" height="40.7" rx="2" width="3.5"/><rect x="774" y="51.9" height="24.1" rx="2" width="3.5"/></svg><div><span>كمّل من حيث توقفت</span><h2 id="resume-name" dir="auto"></h2><div id="resume-time"></div></div><button id="resume-play" aria-label="استكمال التسجيل"><svg class="ic" aria-hidden="true"><use href="#ico-play"></use></svg><span>استكمال</span></button></section>
+    <section class="library"><div class="section-title"><div><h2 id="library-title">مكتبة الملفات</h2><p id="result-count">0 ملف</p></div><div class="view-switch"><button id="grid-view" class="selected" title="عرض بطاقات"><svg class="ic" aria-hidden="true"><use href="#ico-layout-grid"></use></svg></button><button id="list-view" title="عرض قائمة"><svg class="ic" aria-hidden="true"><use href="#ico-list"></use></svg></button></div></div>
+      <div class="filters"><label class="search"><svg class="ic" aria-hidden="true"><use href="#ico-search"></use></svg><input id="search" placeholder="ابحث بالاسم أو المسار أو الوسم..."></label><select id="type"><option value="all">كل الأنواع</option><option value="pdf">PDF</option><option value="audio">تسجيلات صوتية</option><option value="video">فيديو</option><option value="image">صور</option><option value="doc">مستندات</option><option value="other">أخرى</option></select><select id="sort"><option value="name">الاسم</option><option value="listen">آخر استماع</option><option value="date">الأحدث</option><option value="size">الأكبر حجمًا</option></select><button id="refresh" class="ghost"><svg class="ic" aria-hidden="true"><use href="#ico-refresh-cw"></use></svg> تحديث</button></div>
+      <div id="files" class="file-grid"></div><div class="more-wrap"><button id="more-files" class="ghost" hidden>عرض المزيد من الملفات</button></div><div id="empty" class="empty" hidden><div class="empty-icon"><svg class="ic" aria-hidden="true"><use href="#ico-folder-open"></use></svg></div><h3>لسه مفيش ملفات هنا</h3><p>أضف أول لينك Google Drive عشان تبدأ.</p></div>
     </section>
   </main>
-  <aside id="notes-panel" class="notes-panel" hidden><div class="notes-head"><div><h2>ملاحظاتي</h2><small id="note-context">ملاحظات عامة</small></div><button id="notes-close" class="icon-button" aria-label="إغلاق">×</button></div><button id="note-new" class="primary">＋ ملاحظة جديدة</button><div id="note-list"></div><div id="note-editor" hidden><input id="note-title" placeholder="عنوان الملاحظة"><textarea id="note-body" placeholder="اكتب اللي محتاج تفتكره هنا..."></textarea><div class="note-actions"><button class="primary" id="note-save">حفظ</button><button class="ghost danger" id="note-delete">حذف</button></div></div></aside>
+  <aside id="notes-panel" class="notes-panel" hidden><div class="notes-head"><div><h2>ملاحظاتي</h2><small id="note-context">ملاحظات عامة</small></div><button id="notes-close" class="icon-button" aria-label="إغلاق">×</button></div><button id="note-new" class="primary">＋ ملاحظة جديدة</button><div id="note-list"></div><div id="note-editor" hidden><div id="note-stamp" hidden></div><input id="note-title" placeholder="عنوان الملاحظة"><textarea id="note-body" placeholder="اكتب اللي محتاج تفتكره هنا..."></textarea><div class="note-actions"><button class="primary" id="note-save">حفظ</button><button class="ghost danger" id="note-delete">حذف</button></div></div></aside>
 </div>
+<section class="deck" id="deck" aria-label="مشغّل التسجيلات" hidden>
+  <div id="audio-help" hidden><span id="audio-explain" role="status"></span><div>
+    <button class="primary" id="stream-public">بث عبر الموقع</button>
+    <button class="ghost" id="attach-recording">اختيار النسخة من جهازي</button>
+    <a class="ghost" id="drive-audio" target="_blank" rel="noreferrer noopener">فتح في Drive</a>
+  </div></div>
+  <div id="extra-controls" hidden>
+    <button id="loop"><svg class="ic" aria-hidden="true"><use href="#ico-repeat-2"></use></svg><span>تحديد بداية المقطع</span></button>
+    <label><svg class="ic" aria-hidden="true"><use href="#ico-timer"></use></svg><select aria-label="مؤقت الإيقاف" id="sleep">
+    <option value="0">بدون مؤقت</option><option value="5">5 دقائق</option><option value="15">15 دقيقة</option><option value="30">30 دقيقة</option><option value="60">ساعة</option></select></label>
+    <span id="timer-left"></span>
+    <label><svg class="ic" aria-hidden="true"><use href="#ico-volume-2"></use></svg><input id="volume" aria-label="مستوى الصوت" dir="ltr" type="range" min="0" max="1" value="1" step=".05"></label>
+    <button id="audio-select"><svg class="ic" aria-hidden="true"><use href="#ico-laptop"></use></svg>من جهازي</button>
+    <button id="audio-info"><svg class="ic" aria-hidden="true"><use href="#ico-file-text"></use></svg>تفاصيل الملف</button>
+    <button id="audio-reset"><svg class="ic" aria-hidden="true"><use href="#ico-rotate-ccw"></use></svg>من الأول</button>
+  </div>
+  <div class="deck-main">
+    <div class="now"><div class="disc"><svg class="ic" aria-hidden="true"><use href="#ico-audio-lines"></use></svg></div><div><strong id="track" dir="auto"></strong><small id="audio-state" role="status"></small></div></div>
+    <div class="transport" dir="ltr">
+      <button id="previous" aria-label="السابق"><svg class="ic" aria-hidden="true"><use href="#ico-skip-back"></use></svg></button>
+      <button id="back15" aria-label="رجوع 15 ثانية"><svg class="ic" aria-hidden="true"><use href="#ico-rotate-ccw"></use></svg><b>15</b></button>
+      <button id="toggle-play" aria-label="تشغيل"><svg class="ic" aria-hidden="true"><use href="#ico-play"></use></svg></button>
+      <button id="ahead15" aria-label="تقديم 15 ثانية"><svg class="ic" aria-hidden="true"><use href="#ico-rotate-cw"></use></svg><b>15</b></button>
+      <button id="next" aria-label="التالي"><svg class="ic" aria-hidden="true"><use href="#ico-skip-forward"></use></svg></button>
+    </div>
+    <div class="deck-tools" dir="ltr">
+      <button id="close-deck" aria-label="إغلاق المشغّل"><svg class="ic" aria-hidden="true"><use href="#ico-x"></use></svg></button>
+      <button id="more-audio" aria-label="خيارات التشغيل" aria-expanded="false"><svg class="ic" aria-hidden="true"><use href="#ico-settings-2"></use></svg></button>
+      <select dir="ltr" aria-label="سرعة التشغيل" id="speed"><option value="0.5" >0.5×</option><option value="0.75" >0.75×</option><option value="1" selected>1×</option><option value="1.1" >1.1×</option><option value="1.25" >1.25×</option><option value="1.5" >1.5×</option><option value="1.75" >1.75×</option><option value="2" >2×</option><option value="2.5" >2.5×</option><option value="3" >3×</option></select>
+      <button id="time-note" aria-label="ملاحظة عند الوقت الحالي"><svg class="ic" aria-hidden="true"><use href="#ico-bookmark-plus"></use></svg><span>ملاحظة</span></button>
+    </div>
+  </div>
+  <div class="timeline" dir="ltr"><output id="elapsed">0:00</output><div><input type="range" id="seek" min="0" max="1" step="0.1" value="0" aria-label="موضع التشغيل"><div id="markers"></div></div><output id="length">0:00</output></div>
+</section>
+<input type="file" accept="audio/*,.opus,.weba,.m4a,.ogg,.wav,.mp3,.aac,.flac,.m4b" id="pick-audio" hidden>
 <dialog id="file-dialog"><div class="dialog-head"><h2 id="dialog-title"></h2><button class="icon-button" id="dialog-close">×</button></div><p id="dialog-info"></p><div class="preview" id="preview"></div><div class="dialog-actions"><a id="open-drive" class="ghost" target="_blank" rel="noopener noreferrer">فتح في Drive</a><a id="download" class="primary" target="_blank" rel="noopener noreferrer">↓ تنزيل لجهازي</a><button class="ghost" id="local-save">▣ حفظ في متصفحي</button><button class="ghost" id="local-open" hidden>فتح النسخة المحلية</button><button class="ghost danger" id="local-remove" hidden>إزالة المحلية</button><button class="ghost" id="local-pick">اختيار ملف من جهازي</button><input id="local-input" type="file" hidden><button class="ghost" id="file-note">✎ ملاحظة</button></div><p class="download-warning">التنزيل يتم مباشرة من Google Drive إلى جهازك حسب صلاحيات الملف وإعدادات متصفحك. لا نحفظ نسخة منه عندنا. خيار الحفظ المحلي يحفظ نسخة مشفرة داخل هذا المتصفح فقط؛ مسح بيانات الموقع يزيلها، ولا تتم مزامنتها مع جهاز آخر.</p><label class="tag-label">وسم شخصي<input id="file-tag" placeholder="مثلاً: Biochemistry"></label><button class="ghost" id="tag-save">حفظ الوسم</button><label class="tag-label">حالة المذاكرة<select id="study-status"><option value="new">لم تبدأ</option><option value="studying">قيد المذاكرة</option><option value="done">تمت المذاكرة</option></select></label><p id="dialog-status" class="status"></p></dialog>
-<dialog id="settings"><div class="dialog-head"><h2>الإعدادات والخصوصية</h2><button id="settings-close" class="icon-button">×</button></div><div class="settings-block"><h3>Google Drive</h3><p id="public-config"></p><p id="oauth-config"></p><a id="connect-google" class="primary" href="/api/google/start">ربط حساب Google</a><button class="ghost" id="disconnect-google">قطع الربط</button></div><div class="settings-block"><h3>حسابك</h3><p id="account-email"></p><p>مكتبتك وملاحظاتك لا تظهر لحسابات أخرى. التطبيق يحفظ معلومات وروابط الملفات فقط، ولا يحتفظ بالمحتوى.</p><button id="clear-local" class="ghost danger">مسح النسخ المحلية لهذا الحساب</button></div><div class="settings-block"><h3>المصادر</h3><div id="manage-sources"></div></div><div class="settings-block"><h3>إعداد التشغيل</h3><p>الاستيراد يحتاج مفتاح Drive API. للروابط الخاصة تحتاج أيضًا Google OAuth. تواصل مع صاحب الموقع لو الربط غير متاح. لا تضف مفاتيح API في واجهة المتصفح.</p></div></dialog>
-<dialog id="local-password-dialog"><div class="dialog-head"><h2>فتح النسخ في هذا المتصفح</h2><button class="icon-button" id="local-password-cancel">×</button></div><p>استخدم كلمة مرور خاصة بالنسخ المحلية (8 أحرف على الأقل). تحفظ الملفات مشفرة بهذا المتصفح، ولا تُرسل كلمة المرور للسيرفر. لا يمكن استعادة النسخ إذا نسيت كلمة المرور.</p><form id="local-password-form"><label class="tag-label">كلمة مرور النسخ المحلية<input id="local-password" type="password" minlength="8" required autocomplete="off"></label><button class="primary" type="submit">متابعة</button></form></dialog><div id="toast" role="status" hidden></div><script src="/app.js" defer></script>
+<dialog id="settings"><div class="dialog-head"><h2>الإعدادات والخصوصية</h2><button id="settings-close" class="icon-button">×</button></div><div class="settings-block"><h3>Google Drive</h3><p id="public-config"></p><p id="oauth-config"></p><a id="connect-google" class="primary" href="/api/google/start">ربط حساب Google</a><button class="ghost" id="disconnect-google">قطع الربط</button></div><div class="settings-block"><h3>حسابك</h3><p id="account-email"></p><p>مكتبتك وملاحظاتك لا تظهر لحسابات أخرى. بنحفظ بيانات الملفات وملاحظاتك ووقت الاستماع. لو اخترت البث عبر الموقع، الصوت بيمرّ من غير تخزينه.</p><button id="clear-local" class="ghost danger">مسح النسخ المحلية لهذا الحساب</button></div><div class="settings-block"><h3>المصادر</h3><div id="manage-sources"></div></div><div class="settings-block"><h3>إعداد التشغيل</h3><p>الاستيراد يحتاج مفتاح Drive API. للروابط الخاصة تحتاج أيضًا Google OAuth. تواصل مع صاحب الموقع لو الربط غير متاح. لا تضف مفاتيح API في واجهة المتصفح.</p></div></dialog>
+<dialog id="local-password-dialog"><div class="dialog-head"><h2>فتح النسخ في هذا المتصفح</h2><button class="icon-button" id="local-password-cancel">×</button></div><p>استخدم كلمة مرور خاصة بالنسخ المحلية (8 أحرف على الأقل). تحفظ الملفات مشفرة بهذا المتصفح، ولا تُرسل كلمة المرور للسيرفر. لا يمكن استعادة النسخ إذا نسيت كلمة المرور.</p><form id="local-password-form"><label class="tag-label">كلمة مرور النسخ المحلية<input id="local-password" type="password" minlength="8" required autocomplete="off"></label><button class="primary" type="submit">متابعة</button></form></dialog><div id="toast" role="status" hidden></div><script src="/app.js?v=050" defer></script><script src="/player.js?v=050" defer></script>
 </body></html>

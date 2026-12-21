@@ -1,6 +1,7 @@
 {
   "$schema": "./node_modules/wrangler/config-schema.json",
   "name": "driveo",
+  "keep_vars": true,
   "main": "src/worker.mjs",
   "compatibility_date": "2026-06-01",
   "compatibility_flags": ["nodejs_compat", "fetch_redirect_error"],

@@ -1,3 +1,4 @@
+import {streamAudio} from './audio.mjs';
 import {createHash,randomBytes,timingSafeEqual,createCipheriv,createDecipheriv} from 'node:crypto';
 import {Buffer} from 'node:buffer';
 import {init} from './schema.mjs';
@@ -75,7 +76,7 @@ async function route(req,env){
   const token=oauth&&s?unseal(s.payload,env.OAUTH_ENCRYPTION_KEY,session):null;
   if(p==='/api/me'&&method==='GET'){
     return json({user:s?{id:s.id,email:s.email}:null,publicReady:!!env.GOOGLE_API_KEY,oauthReady:oauth,
-      googleConnected:!!token,authFormat:'browser-v1',version:'0.3.0'});
+      googleConnected:!!token,authFormat:'browser-v1',version:'0.5.0',audioSync:true});
   }
   if((p==='/api/auth/signup'||p==='/api/auth/login')&&method==='POST'){
     const b=await parseBody(req),email=clean(b.email,160).toLowerCase();
@@ -142,16 +143,30 @@ async function route(req,env){
     return json({ok:true});
   }
   if(p==='/api/library'&&method==='GET'){
-    const [sources,files,notes]=await db.batch([
-      stmt('SELECT id,name,created FROM sources WHERE user_id=? ORDER BY created DESC',uid),
-      stmt(`SELECT id,source_id,drive_id,name,path,mime,size,modified,rkey,can_download,access_mode,starred,tag,direct_url,view_url,study_status
-        FROM files WHERE user_id=? ORDER BY name COLLATE NOCASE`,uid),
-      stmt('SELECT id,file_id,title,body,updated FROM notes WHERE user_id=? ORDER BY updated DESC',uid)
+    const after=Number(url.searchParams.get('after')||0);
+    if(!Number.isSafeInteger(after)||after<0)fail(400,'مؤشر غير صالح.');
+    const filePage=stmt(`SELECT f.rowid AS cursor,f.id,f.source_id,f.drive_id,f.name,f.path,f.mime,f.size,f.modified,f.rkey,
+      f.can_download,f.access_mode,f.starred,f.tag,f.direct_url,f.view_url,f.study_status,
+      l.position,l.duration,l.finished,l.updated AS listened
+      FROM files f LEFT JOIN listening l ON l.file_id=f.id AND l.modified IS f.modified
+      WHERE f.user_id=? AND f.rowid>? ORDER BY f.rowid LIMIT 250`,uid,after);
+    const [files,sources,notes]=await db.batch(after?[filePage]:[
+      filePage,
+      stmt(`SELECT s.id,s.name,s.created,r.scanned,r.folders,r.skipped,
+        CASE WHEN r.finished=0 THEN 1 ELSE 0 END AS pending
+        FROM sources s LEFT JOIN drive_runs r ON s.id=r.source_id
+        WHERE s.user_id=? ORDER BY s.created DESC`,uid),
+      stmt('SELECT n.id,n.file_id,n.title,n.body,n.updated,t.seconds FROM notes n LEFT JOIN note_times t ON t.note_id=n.id WHERE n.user_id=? ORDER BY n.updated DESC',uid)
     ]);
-    return json({sources:sources.results,files:files.results,notes:notes.results});
+    return json({sources:sources?.results,files:files.results,notes:notes?.results,
+      next:files.results.length===250?files.results.at(-1).cursor:null});
   }
-  const source=p.match(/^\/api\/sources\/([a-f0-9-]+)(\/refresh)?$/);
+  const source=p.match(/^\/api\/sources\/([a-f0-9-]+)(\/refresh|\/continue)?$/);
   if(source){
+    if(source[2]==='/continue'&&method==='POST'){
+      await throttle(env.IMPORT_LIMIT,uid);
+      return json(await importSource(db,uid,null,env.GOOGLE_API_KEY,token,net,source[1]));
+    }
     const src=await one('SELECT root_id,rkey FROM sources WHERE id=? AND user_id=?',source[1],uid);
     if(!src)missing();
     if(source[2]&&method==='POST'){
@@ -170,7 +185,25 @@ async function route(req,env){
     const links=String(b.links||'').trim().split(/[\s,]+/).filter(Boolean);
     if(links.length!==1||links[0].length>4096)fail(400,'أرسل رابطًا واحدًا لكل طلب.');
     try{return json({results:[await importSource(db,uid,links[0],env.GOOGLE_API_KEY,token,net)]})}
-    catch(e){if(!e.status)throw e;return json({results:[{ok:false,error:e.message}]})}
+    catch(e){if(!e.status)throw e;return json({results:[{ok:false,error:e.message,status:e.status}]})}
+  }
+  const audio=p.match(/^\/api\/files\/([a-f0-9-]+)\/(audio|progress)$/);
+  if(audio&&audio[2]==='audio'&&method==='GET'){
+    return streamAudio(req,db,uid,audio[1],env.GOOGLE_API_KEY,net);
+  }
+  if(audio&&audio[2]==='progress'&&method==='POST'){
+    const b=await parseBody(req);
+    const {position,duration,finished}=b;
+    if(!Number.isFinite(position)||!Number.isFinite(duration)||duration<=0||duration>31536000||
+      position<0||position>duration||typeof finished!=='boolean')fail(400,'توقيت غير صالح.');
+    const updated=Date.now();
+    const r=await run(`INSERT INTO listening(file_id,position,duration,finished,modified,updated)
+      SELECT id,?,?,?,modified,? FROM files WHERE id=? AND user_id=? AND modified IS ?
+      ON CONFLICT(file_id) DO UPDATE SET position=excluded.position,duration=excluded.duration,
+        finished=excluded.finished,updated=excluded.updated,modified=excluded.modified`,
+      position,duration,+finished,updated,audio[1],uid,b.modified??null);
+    if(!r.meta.changes)missing();
+    return json({ok:true,updated});
   }
   const file=p.match(/^\/api\/files\/([a-f0-9-]+)$/);
   if(file&&method==='PATCH'){
@@ -184,7 +217,12 @@ async function route(req,env){
   if(p==='/api/notes'&&method==='POST'){
     const b=await parseBody(req),id=crypto.randomUUID();
     if(b.fileId&&!await one('SELECT id FROM files WHERE id=? AND user_id=?',String(b.fileId),uid))missing();
-    await run('INSERT INTO notes VALUES(?,?,?,?,?,?)',id,uid,b.fileId||null,clean(b.title,120)||'بدون عنوان',clean(b.body,18000),Date.now());
+    const writes=[stmt('INSERT INTO notes VALUES(?,?,?,?,?,?)',id,uid,b.fileId||null,clean(b.title,120)||'بدون عنوان',clean(b.body,18000),Date.now())];
+    if(b.seconds!=null){
+      if(!b.fileId||!Number.isFinite(b.seconds)||b.seconds<0||b.seconds>31536000)fail(400,'توقيت غير صالح.');
+      writes.push(stmt('INSERT INTO note_times(note_id,seconds) VALUES(?,?)',id,b.seconds));
+    }
+    await db.batch(writes);
     return json({id},201);
   }
   const note=p.match(/^\/api\/notes\/([a-f0-9-]+)$/);
