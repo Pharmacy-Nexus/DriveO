@@ -3,7 +3,7 @@
   "name": "driveo",
   "main": "src/worker.mjs",
   "compatibility_date": "2026-06-01",
-  "compatibility_flags": ["nodejs_compat"],
+  "compatibility_flags": ["nodejs_compat", "fetch_redirect_error"],
   "assets": {
     "directory": "./public",
     "run_worker_first": ["/api/*", "/oauth/*"]
