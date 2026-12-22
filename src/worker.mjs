@@ -77,7 +77,7 @@ async function route(req,env){
   const token=oauth&&s?unseal(s.payload,env.OAUTH_ENCRYPTION_KEY,session):null;
   if(p==='/api/me'&&method==='GET'){
     return json({user:s?{id:s.id,email:s.email}:null,publicReady:!!env.GOOGLE_API_KEY,oauthReady:oauth,
-      googleConnected:!!token,authFormat:'browser-v1',version:'0.6.0',reader:true,audioSync:true});
+      googleConnected:!!token,authFormat:'browser-v1',version:'0.7.0',reader:true,audioSync:true});
   }
   if((p==='/api/auth/signup'||p==='/api/auth/login')&&method==='POST'){
     const b=await parseBody(req),email=clean(b.email,160).toLowerCase();

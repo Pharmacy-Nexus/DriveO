@@ -1,0 +1,420 @@
+/* Workspace and reading controls */
+#file-dialog.is-pdf {
+  --paper-tray: #e6ebe8;
+  --panel-bg: #f5f7f5;
+}
+.dark #file-dialog.is-pdf,
+.night-paper#file-dialog.is-pdf {
+  --paper-tray: #13221f;
+  --panel-bg: var(--bg);
+}
+#file-dialog .reader-head {
+  padding-block: 9px;
+}
+#file-dialog .reader-head .tool {
+  font-size: 12px;
+  font-weight: 550;
+}
+#pdf-options,
+#sketch-bar,
+#thumb-tabs,
+#review-filter {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+#pdf-options {
+  padding-left: 8px;
+  border-left: 1px solid var(--line);
+}
+#file-dialog #pin-page.selected .ic {
+  fill: currentColor;
+}
+#file-dialog .tool.selected {
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 24%, transparent);
+}
+#file-dialog #reader-bar {
+  padding: 7px 6px;
+  column-gap: 9px;
+  row-gap: 5px;
+  direction: rtl;
+}
+#file-dialog #reader-bar > div {
+  gap: 3px;
+}
+#file-dialog #reader-bar button,
+#file-dialog #sketch-bar button {
+  font-size: 12px;
+  padding: 8px;
+  min-height: 34px;
+}
+#reader-bar #fit {
+  font-variant-numeric: tabular-nums;
+}
+#reader-bar #ink {
+  border: 0;
+  font-weight: 550;
+}
+#sketch-bar {
+  padding: 5px 10px;
+  border-bottom: 1px solid var(--line);
+  background: var(--panel-bg);
+  justify-content: center;
+  flex-wrap: wrap;
+}
+#weight {
+  padding: 5px;
+  font-size: 12px;
+  width: auto;
+}
+#file-dialog #end-sketch {
+  color: var(--accent);
+  font-weight: 650;
+}
+#file-dialog #reader-tip {
+  background: var(--surface);
+  font-size: 11px;
+}
+#reader-side .side-tabs {
+  padding: 8px;
+  gap: 2px;
+}
+#file-dialog .side-tabs button {
+  font-size: 11.5px;
+  padding-inline: 5px;
+  font-weight: 550;
+}
+#reader-side .side-tabs .selected {
+  background: var(--soft);
+  color: var(--accent);
+}
+#reader-side #pane-pages {
+  padding: 13px;
+}
+#thumb-tabs {
+  padding: 3px;
+  border-radius: 11px;
+  background: var(--bg);
+  margin-bottom: 14px;
+}
+#file-dialog #thumb-tabs button {
+  background: transparent;
+  color: var(--muted);
+  border-radius: 8px;
+  flex: 1;
+  padding: 7px 4px;
+  font-size: 12px;
+}
+#file-dialog #thumb-tabs .ic {
+  height: 14px;
+  width: 14px;
+  margin-inline-end: 4px;
+}
+#file-dialog #thumb-tabs button.selected {
+  background: var(--surface);
+  color: var(--accent);
+  box-shadow: 0 1px 5px #09231a14;
+}
+#thumbnails {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+#thumbnails.no-pins:before {
+  content: 'اضغط على علامة الحفظ أعلى الصفحة عشان تلاقيها هنا وقت المراجعة.';
+  font-size: 13px;
+  grid-column: 1/-1;
+  color: var(--muted);
+  padding: 10px;
+}
+.thumb {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  border: 1px solid var(--line);
+  background: var(--panel-bg);
+  color: var(--muted);
+  padding: 6px 6px 3px;
+  border-radius: 10px;
+  font-variant-numeric: tabular-nums;
+}
+.thumb:hover,
+.thumb.active {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+.thumb.active {
+  background: var(--soft);
+  box-shadow: inset 0 0 0 1px var(--accent);
+  font-weight: 650;
+}
+.thumb span {
+  font-size: 11px;
+  line-height: 2.3;
+}
+.thumb-pic {
+  display: grid;
+  place-items: center;
+  height: 120px;
+  overflow: hidden;
+}
+.thumb-pic canvas {
+  max-width: 100%;
+  max-height: 120px;
+  box-shadow: 0 1px 4px #072f2421;
+}
+.thumb > .ic {
+  position: absolute;
+  top: -3px;
+  right: 8px;
+  visibility: hidden;
+}
+#file-dialog .thumb.pinned > .ic {
+  visibility: visible;
+  fill: #f09b42;
+  color: #f09b42;
+  width: 22px;
+  height: 26px;
+  filter: drop-shadow(0 1px 1px #0002);
+}
+#review-filter {
+  margin: 14px 0;
+}
+#note-query {
+  min-width: 0;
+}
+#review-filter select {
+  width: 84px;
+  flex: none;
+  padding: 8px 5px;
+}
+#reader-side #export-info {
+  color: var(--muted);
+  font-size: 11px;
+  margin: 0 2px 7px;
+}
+#reader-side #download {
+  background: var(--soft);
+  color: var(--accent);
+}
+#preview.pdf-scroll {
+  display: block;
+  overflow-anchor: none;
+  background: var(--paper-tray);
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+}
+.page-stack {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+  min-width: 100%;
+  width: max-content;
+  min-height: 100%;
+  padding: 13px 0;
+}
+.page-stack .sheet {
+  margin: 0;
+  box-shadow:
+    0 2px 9px #08271e20,
+    0 0 0 1px #15372e10;
+  flex: none;
+}
+.page-stack .sheet:empty:before {
+  content: attr(data-page);
+  position: absolute;
+  top: 45%;
+  left: 48%;
+  font-size: 20px;
+  color: #93a09a;
+}
+.page-stack .sheet > button {
+  display: block;
+  margin: 40px auto;
+}
+.single-page .sheet:not(.current-sheet) {
+  display: none;
+}
+.single-page .sheet.current-sheet {
+  margin-block: auto;
+}
+.night-paper .page-stack .sheet,
+.night-paper .thumb-pic canvas {
+  filter: invert(0.91) hue-rotate(180deg);
+}
+.pdf-scroll.sketching .sheet {
+  cursor: crosshair;
+  touch-action: none;
+  user-select: none;
+}
+.sketching .textLayer {
+  pointer-events: none;
+}
+.marks svg {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  inset: 0;
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.marks .pointed {
+  filter: drop-shadow(0 0 3px #ffbe43);
+}
+#file-dialog.focused .reader-head > :not(#pdf-options),
+#file-dialog.focused #pdf-options > :not(#focus-view),
+#file-dialog.focused #reader-bar,
+#file-dialog.focused #reader-tip {
+  display: none;
+}
+#file-dialog.focused .reader-head {
+  position: absolute;
+  left: 13px;
+  top: 12px;
+  z-index: 4;
+  border: none;
+  background: var(--surface);
+  border-radius: 12px;
+  box-shadow: 0 2px 12px #15372e28;
+  padding: 3px;
+  opacity: 0.78;
+}
+#file-dialog.focused #pdf-options {
+  padding: 0;
+  border: 0;
+}
+#file-dialog.focused .reader-head:hover {
+  opacity: 1;
+}
+@media (max-width: 1280px) {
+  #file-dialog #reader-bar .tool span {
+    display: none;
+  }
+}
+@media (max-width: 1060px) {
+  #file-dialog .reader-head .tool span {
+    display: none;
+  }
+  #file-dialog #reader-bar {
+    column-gap: 4px;
+  }
+  #file-dialog #reader-bar > div + div {
+    padding-right: 5px;
+  }
+  #file-dialog #reader-bar .tool {
+    padding: 6px;
+  }
+}
+@media (max-width: 849px) {
+  #file-dialog #sketch-bar button span {
+    display: none;
+  }
+  #file-dialog #reader-bar > div {
+    gap: 0;
+  }
+  #file-dialog #reader-bar button,
+  #file-dialog #sketch-bar button {
+    min-height: 30px;
+    padding: 6px;
+  }
+  #file-dialog #reader-tip {
+    font-size: 10px;
+    line-height: 1.6;
+  }
+  #reader-side .side-tabs {
+    padding: 6px 4px;
+  }
+  #reader-side .side-tabs #side-close {
+    font-size: 18px;
+  }
+  #preview.pdf-scroll {
+    scrollbar-gutter: auto;
+  }
+  #pdf-options {
+    padding-left: 0;
+    border: 0;
+    gap: 0;
+  }
+  #file-dialog #pdf-options .tool {
+    padding: 6px;
+  }
+  .page-stack {
+    gap: 12px;
+  }
+}
+@media (max-width: 620px) {
+  .is-pdf #prev-file,
+  .is-pdf #next-file {
+    display: none;
+  }
+  #file-dialog.is-pdf #reader-bar {
+    display: grid;
+    grid-template-columns: auto auto;
+    grid-template-rows: auto auto;
+    justify-content: space-evenly;
+    padding: 3px;
+    gap: 2px;
+  }
+  #file-dialog.is-pdf #reader-bar > div {
+    padding: 0;
+    border: none;
+  }
+  #file-dialog.is-pdf #reader-bar #view-controls {
+    grid-column: 1;
+    grid-row: 2;
+  }
+  #file-dialog.is-pdf #reader-bar #markup-tools {
+    grid-column: 2;
+    grid-row: 2;
+  }
+  #file-dialog.is-pdf #reader-bar #page-strip span {
+    display: inline;
+  }
+  #file-dialog #reader-bar #ink {
+    font-size: 11px;
+    max-width: 64px;
+    padding-inline: 2px;
+  }
+  #file-dialog #reader-bar #fit {
+    min-width: 42px;
+    padding-inline: 3px;
+  }
+  #file-dialog .reader-head {
+    padding: 6px 4px;
+  }
+  #file-dialog #reader-bar #page-index {
+    width: 35px;
+  }
+  #file-dialog #reader-bar .ic {
+    width: 17px;
+  }
+  #file-dialog #sketch-bar {
+    gap: 1px;
+    padding-inline: 1px;
+  }
+}
+@media (max-width: 360px) {
+  #file-dialog .side-tabs button {
+    font-size: 10px;
+  }
+  #file-dialog .reader-head .tool .ic {
+    width: 16px;
+  }
+  #file-dialog #sketch-bar button {
+    padding: 4px;
+  }
+}
+body.reading:not(.with-deck) #file-dialog[open] {
+  height: 100dvh;
+}
+@media (max-width: 850px) {
+  body.reading.with-deck #file-dialog[open] {
+    height: calc(100dvh - min(var(--deck-height, 0px), 52dvh) + 17px);
+  }
+  body.reading.with-deck .deck {
+    border-radius: 0;
+  }
+}

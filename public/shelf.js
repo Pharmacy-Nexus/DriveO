@@ -7,9 +7,9 @@ const hiddenFile=f=>!$('system-files').checked&&/^(?:\.?picasa\.ini|thumbs\.db|d
 const byName=(a,b)=>a.name.localeCompare(b.name,'ar',{numeric:true,sensitivity:'base'});
 const srcOf=f=>state.sources.find(s=>s.id===f.source_id);
 const sourceSelected=()=>state.filter.startsWith('source:')?state.filter.slice(7):null;
-function rememberPage(f,page,total){
+function rememberPage(f,page,total,offset=0){
   try{
-    localStorage.setItem('do-page:'+localKey(f.id),JSON.stringify({page,total,modified:f.modified}));
+    localStorage.setItem('do-page:'+localKey(f.id),JSON.stringify({page,total,offset,modified:f.modified}));
     localStorage.setItem('do-last:'+currentOwner(),f.id);
   }catch{}
 }
